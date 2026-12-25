@@ -156,3 +156,7 @@ kbd { font: 12px Mono, monospace; border: 1px solid var(--edge); border-radius: 
 .acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; } .shop-page .plain:not(.main) { border: 1px solid var(--edge); } .shop-top .plain.plain { border-color: transparent; } .shop-page .main:disabled { opacity: .6; cursor: default; } .cancel:focus { outline: 2px solid var(--chalk); outline-offset: 2px; }
 .acts.last { position: sticky; bottom: -22px; background: var(--sheet); padding: 12px 0; margin-bottom: -22px; border-top: 1px solid var(--edge); } .members { display: flex; flex-wrap: wrap; gap: 6px; }
 @container (max-width: 560px) { .shop-tools { flex-wrap: wrap; } .shop-tools input { flex: 1 0 100%; } .shop-tools select { flex: 1 1 30%; } .asks li { grid-template-columns: minmax(0, 1fr); } .shop-page { padding: 8px 12px 22px; } .shop-top { margin-left: 0; } }
+/* The terminal measures its box without the padding, or its last line is cut. */
+.term { box-sizing: content-box; }
+/* After the .sql rules above, or they win over the narrow layout. */
+@container (max-width: 560px) { .sql { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); } .sql nav { display: flex; border-right: 0; border-bottom: 1px solid var(--edge); } .sql nav button { width: auto; flex: none; } }
