@@ -3,6 +3,7 @@ import path from "node:path"
 
 export class Oops extends Error { constructor(message, status = 400) { super(message); this.status = status } }
 const MAX_TEXT = 1024 * 1024
+const { compare } = new Intl.Collator("fr", { numeric: true })
 
 export function files(root) {
   // Resolves symlinks first: a link inside the workspace must not lead out of it.
@@ -56,13 +57,12 @@ export function files(root) {
     },
     async list(rel) {
       const dir = await inside(rel)
-      const out = []
-      for (const d of await fs.readdir(dir, { withFileTypes: true })) {
-        if (dir === root && d.name === ".sanguine") continue
-        const st = await fs.stat(path.join(dir, d.name)).catch(() => null)
-        out.push({ name: d.name, dir: !!st?.isDirectory(), size: st?.size ?? 0, mtime: st?.mtimeMs ?? 0 })
-      }
-      return out.sort((a, b) => b.dir - a.dir || a.name.localeCompare(b.name, "fr", { numeric: true }))
+      const names = (await fs.readdir(dir)).filter(n => dir !== root || n !== ".sanguine")
+      const out = await Promise.all(names.map(async name => {
+        const st = await fs.stat(path.join(dir, name)).catch(() => null)
+        return { name, dir: !!st?.isDirectory(), size: st?.size ?? 0, mtime: st?.mtimeMs ?? 0 }
+      }))
+      return out.sort((a, b) => b.dir - a.dir || compare(a.name, b.name))
     },
     async read(rel) {
       const p = await inside(rel), st = await fs.stat(p)

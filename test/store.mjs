@@ -114,7 +114,8 @@ test("on the desktop: refused to agents, then installed in a visible window and 
   const root = path.join(dir, "desktop"), port = await new Promise(r => { const n = net.createServer().listen(0, "127.0.0.1", () => { const { port } = n.address(); n.close(() => r(port)) }) }), url = `http://127.0.0.1:${port}`; fs.mkdirSync(root)
   const pages = { [W]: head, [B]: bankOf([]), [`${API}me/tool/commits/`]: sha, [`${API}me/tool`]: '{"full_name":"me/tool"}', [`${RAW}me/tool/${sha}/package.blood`]: manifest }
   const fake = `const pages=${JSON.stringify(pages)};globalThis.fetch=(${web})(pages)`
-  const srv = spawn(process.execPath, ["--no-warnings", "--import", "data:text/javascript," + encodeURIComponent(fake), path.join(here, "server/main.mjs"), root], { env: { ...process.env, PORT: port, HOME: root, SHELL: "/bin/sh", PATH: `${bin}:${process.env.PATH}`, GIT_CONFIG_COUNT: "1", GIT_CONFIG_KEY_0: `url.file://${dir}/github/.insteadOf`, GIT_CONFIG_VALUE_0: "https://github.com/" }, stdio: ["ignore", "pipe", "inherit"] })
+  const core = process.env.SANGUINE_CORE, load = "--import=data:text/javascript," + encodeURIComponent(fake)
+  const srv = spawn(core || process.execPath, core ? [root] : ["--no-warnings", load, path.join(here, "server/main.mjs"), root], { env: { ...process.env, ...(core && { SANGUINE_HOME: here, NODE_OPTIONS: load }), PORT: port, HOME: root, SHELL: "/bin/sh", PATH: `${bin}:${process.env.PATH}`, GIT_CONFIG_COUNT: "1", GIT_CONFIG_KEY_0: `url.file://${dir}/github/.insteadOf`, GIT_CONFIG_VALUE_0: "https://github.com/" }, stdio: ["ignore", "pipe", "inherit"] })
   try {
     let text = ""; srv.stdout.on("data", d => { text += d }); const mine = (await until(() => /token=([\w-]+)/.exec(text)))[1]
     const agent = JSON.parse(fs.readFileSync(path.join(root, ".sanguine/server.json"))).token; assert.notEqual(agent, mine)
