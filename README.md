@@ -1,54 +1,56 @@
 # Sanguine
 
-Un bureau dans le navigateur, posé sur un dossier de projet et partagé entre toi, Claude et OpenCode. Tout le monde voit les mêmes fichiers, les mêmes terminaux, les mêmes notes et la même base. Les fenêtres se rangent en mosaïque et tout se pilote au clavier, dans l'esprit d'Omarchy.
+A desktop in the browser, sitting on a project folder and shared between you, Claude and OpenCode. Everyone sees the same files, the same terminals, the same notes and the same database. Windows tile themselves and everything can be driven from the keyboard, in the spirit of Omarchy.
 
-## Lancer
+The interface is in French.
 
-Il faut Linux ou macOS et Node 22.13 ou plus récent.
+## Run it
+
+You need Linux or macOS, and Node 22.13 or later.
 
 ```sh
 npm install
-npm start -- ~/mon-projet
+npm start -- ~/my-project
 ```
 
-Ouvre le lien affiché. Il contient un jeton, qui change à chaque démarrage. Le port se change avec `PORT=7374`.
+Open the link it prints. It contains a token, which changes every time Sanguine starts. Use `PORT=7374` to change the port.
 
-## Clavier
+## Keyboard
 
-| Touches | Effet |
+| Keys | Effect |
 | --- | --- |
-| `Alt K` | Menu : apps, notes, fichiers, commandes |
-| `Alt Entrée`, `Alt N` | Terminal, notes |
-| `Alt 1` à `Alt 5` | Changer d'espace, avec `Maj` pour y envoyer la fenêtre |
-| `Alt` + flèches | Fenêtre voisine, avec `Maj` pour échanger |
-| `Alt L` | Mosaïque ou fenêtres libres |
-| `Alt -`, `Alt =` | Largeur de la première fenêtre |
-| `Alt Z`, `Alt W` | Zoomer, fermer |
-| `Alt T`, `Alt P`, `Alt H` | Thèmes, plein écran, aide |
+| `Alt K` | Menu: apps, notes, files, commands |
+| `Alt Enter`, `Alt N` | Terminal, notes |
+| `Alt 1` to `Alt 5` | Switch workspace, with `Shift` to send the window there |
+| `Alt` + arrows | Neighbouring window, with `Shift` to swap |
+| `Alt L` | Tiled or floating windows |
+| `Alt -`, `Alt =` | Width of the first window |
+| `Alt Z`, `Alt W` | Zoom, close |
+| `Alt T`, `Alt P`, `Alt H` | Themes, full screen, help |
 
-L'espace 5 est celui des agents : leurs terminaux s'y ouvrent sans déranger les tiens. Si ton navigateur garde certaines touches pour lui, installe Sanguine comme application depuis son menu. En plein écran, Chromium laisse aussi utiliser `Super` à la place de `Alt`.
+Workspace 5 belongs to the agents: their terminals open there without getting in the way of yours. If your browser keeps some keys for itself, install Sanguine as an app from the browser menu. In full screen, Chromium also lets you use `Super` instead of `Alt`.
 
 ## Notes
 
-L'app Notes utilise le moteur de [Hemalith](https://github.com/pb3975/Hemalith) (MIT), écrit en Blood et compatible avec les coffres Obsidian. Les notes sont dans `notes/`. Pour un autre dossier :
+The Notes app uses the engine of [Hemalith](https://github.com/pb3975/Hemalith) (MIT), written in Blood and compatible with Obsidian vaults. Notes live in `notes/`. To use another folder:
 
 ```sh
-SANGUINE_NOTES=~/MonCoffre npm start -- ~/mon-projet
+SANGUINE_NOTES=~/MyVault npm start -- ~/my-project
 ```
 
-Hemalith est jeune et modifie tes vrais fichiers : commence avec une copie de ton coffre. Il garde son historique et sa corbeille dans un dossier `.hemalith`. Sanguine utilise `hemalith-cli` s'il est installé, sinon il compile `recipes/hemalith.js` avec Thorn au premier lancement.
+Hemalith is young and edits your real files: start with a copy of your vault. It keeps its history and its trash in a `.hemalith` folder. Sanguine uses `hemalith-cli` if it is installed. Otherwise it builds `recipes/hemalith.js` with Thorn on first launch.
 
-## Brancher les agents
+## Connect the agents
 
-À faire depuis le dossier du projet, avec le vrai chemin de Sanguine.
+Do this from the project folder, with the real path to Sanguine.
 
-Claude Code :
+Claude Code:
 
 ```sh
-claude mcp add sanguine -e SANGUINE_AGENT=claude -- node /chemin/sanguine/server/mcp.mjs
+claude mcp add sanguine -e SANGUINE_AGENT=claude -- node /path/to/sanguine/server/mcp.mjs
 ```
 
-OpenCode, dans `opencode.jsonc` :
+OpenCode, in `opencode.jsonc`:
 
 ```jsonc
 {
@@ -56,7 +58,7 @@ OpenCode, dans `opencode.jsonc` :
     "servers": {
       "sanguine": {
         "type": "local",
-        "command": ["node", "/chemin/sanguine/server/mcp.mjs"],
+        "command": ["node", "/path/to/sanguine/server/mcp.mjs"],
         "environment": { "SANGUINE_AGENT": "opencode" }
       }
     }
@@ -64,38 +66,38 @@ OpenCode, dans `opencode.jsonc` :
 }
 ```
 
-Le pont cherche Sanguine dans le dossier courant de l'agent. Sinon, donne-lui `SANGUINE_WORKSPACE`.
+The bridge looks for Sanguine in the agent's current folder. If it is elsewhere, set `SANGUINE_WORKSPACE`.
 
-| Outil | Effet |
+| Tool | Effect |
 | --- | --- |
-| `desk_say`, `desk_inbox` | Écrire dans le journal, lire ou attendre les messages des autres |
-| `desk_state`, `desk_open` | Voir ce qui est ouvert, ouvrir une app ou un fichier sous tes yeux |
-| `term_run`, `term_read` | Lancer une commande dans un terminal visible, relire un terminal partagé |
-| `sql_query` | Une requête SQLite en lecture seule |
-| `notes_search`, `notes_read`, `notes_add` | Chercher, lire et compléter les notes |
+| `desk_say`, `desk_inbox` | Write in the journal, read messages from the others or wait for them |
+| `desk_state`, `desk_open` | See what is open, open an app or a file in front of you |
+| `term_run`, `term_read` | Run a command in a visible terminal, read a shared terminal again |
+| `sql_query` | One read-only SQLite query |
+| `notes_search`, `notes_read`, `notes_add` | Search, read and add to the notes |
 
-Tes terminaux sont privés tant que tu n'appuies pas sur « Privé » pour les partager.
+Your terminals stay private until you press "Privé" (private) to share them.
 
-## Ajouter une app
+## Add an app
 
-Une app de terminal est un fichier JSON dans `apps/` :
+A terminal app is a JSON file in `apps/`:
 
 ```json
 { "name": "bdu", "kind": "tui", "command": ["bdu", "--read-only", "."], "thorn": "recipes/bdu.js", "lang": "Blood", "about": "Espace disque" }
 ```
 
-Sanguine lance la commande si elle est installée. Sinon il passe par `thorn run`, avec un paquet du registre (`"thorn": "btop"`) ou une recette locale. Le premier lancement compile, donc il est long. Pour installer Thorn : `npm i -g @anomaly/thorn` (Linux x86-64).
+Sanguine runs the command if it is installed. Otherwise it goes through `thorn run`, with a package from the registry (`"thorn": "btop"`) or a local recipe. The first launch compiles, so it is slow. To install Thorn: `npm i -g @anomaly/thorn` (Linux x86-64).
 
-`recipes/bdu.js` sert de modèle pour une app Blood. Garde le compilateur et les sources sur la même version : Blood casse la compatibilité d'une version à l'autre.
+`recipes/bdu.js` is a template for a Blood app. Keep the compiler and the sources on the same version: Blood breaks compatibility from one release to the next.
 
-## Sécurité
+## Security
 
-- Le serveur n'écoute que sur `127.0.0.1`. Pour y accéder de loin, passe par un tunnel SSH ou un VPN. Derrière un proxy HTTPS, déclare l'hôte : `SANGUINE_HOSTS=bureau.exemple.fr`.
-- Le jeton donne un shell sur la machine. Traite-le comme un mot de passe.
-- « Privé » est une règle du bureau, pas une cage. Un agent lancé sous ton compte garde les droits de ton compte. Pour l'isoler vraiment, mets Sanguine et l'agent dans un conteneur ou une VM.
-- Le sandbox de Thorn ne protège pas d'une recette hostile. Lis une recette communautaire avant de l'ajouter.
+- The server only listens on `127.0.0.1`. To reach it from elsewhere, use an SSH tunnel or a VPN. Behind an HTTPS proxy, declare the host: `SANGUINE_HOSTS=desk.example.com`.
+- The token gives a shell on the machine. Treat it like a password.
+- "Privé" is a rule of the desktop, not a cage. An agent started under your account keeps your account's rights. To really isolate it, put Sanguine and the agent in a container or a VM.
+- Thorn's sandbox does not protect you from a hostile recipe. Read a community recipe before adding it.
 
-Le journal, le jeton et la corbeille sont dans `.sanguine/`, que git ignore.
+The journal, the token and the trash are in `.sanguine/`, which git ignores.
 
 ## Tests
 
