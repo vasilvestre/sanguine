@@ -17,6 +17,10 @@ npm start -- ~/my-project
 
 Open the link it prints. It contains a token, which changes every time Sanguine starts. Use `PORT=7374` to change the port.
 
+### The Blood server
+
+Sanguine has two servers that do the same thing. If [`sanguine-core`](https://github.com/vasilvestre/sanguine-core), the one written in Blood, is in your `PATH` or in `bin/`, `npm start` uses it: it starts in about 6 ms and takes about 5 MB of memory, against 107 ms and 54 MB for the Node one. Otherwise the Node server starts. `SANGUINE_SERVER=node` or `SANGUINE_SERVER=blood` forces the choice. The Blood one is Linux only, and the Store still needs Node.
+
 ## Keyboard
 
 | Keys | Effect |

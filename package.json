@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "A desktop in the browser, shared between you, Claude and OpenCode",
   "scripts": {
-    "start": "node --no-warnings server/main.mjs",
+    "start": "node --no-warnings server/start.mjs",
     "demo": "node scripts/build-demo.mjs",
     "site": "npm run demo && rm -rf site/dist && mkdir site/dist && cp -r site/index.html site/sanguine.mp4 site/shots public/icon.svg site/dist/ && cp -r demo/dist site/dist/demo",
     "test": "node --no-warnings --test test/*.mjs"
@@ -24,7 +24,7 @@
   "private": true,
   "type": "module",
   "bin": {
-    "sanguine": "server/main.mjs",
+    "sanguine": "server/start.mjs",
     "sanguine-mcp": "server/mcp.mjs"
   },
   "engines": {
