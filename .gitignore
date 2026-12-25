@@ -2,3 +2,5 @@ node_modules/
 .sanguine/
 .tower/
 demo/dist/
+site/dist/
+.claude/

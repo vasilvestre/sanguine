@@ -154,7 +154,7 @@ kbd { font: 12px Mono, monospace; border: 1px solid var(--edge); border-radius: 
 .shop-page dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; margin: 0; } .shop-page dt { color: var(--soft); } .shop-page dd { margin: 0; }
 .shop-page pre { font: 12.5px/1.6 Mono, monospace; background: var(--night); color: var(--nightink); border-radius: 6px; padding: 10px 13px; margin: 0; white-space: pre-wrap; } .steps div { padding-left: 2ch; text-indent: -2ch; } .steps div::before { content: "$ "; } .shop-page code { font: 13px Mono, monospace; }
 .acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; } .shop-page .plain:not(.main) { border: 1px solid var(--edge); } .shop-top .plain.plain { border-color: transparent; } .shop-page .main:disabled { opacity: .6; cursor: default; } .cancel:focus { outline: 2px solid var(--chalk); outline-offset: 2px; }
-.acts.last { position: sticky; bottom: -22px; background: var(--sheet); padding: 12px 0; margin-bottom: -22px; border-top: 1px solid var(--edge); } .members { display: flex; flex-wrap: wrap; gap: 6px; }
+.acts.last { position: sticky; bottom: -22px; background: var(--sheet); padding: 12px 0; margin-bottom: -22px; border-top: 1px solid var(--edge); box-shadow: 0 22px 0 var(--sheet); } .members { display: flex; flex-wrap: wrap; gap: 6px; }
 @container (max-width: 560px) { .shop-tools { flex-wrap: wrap; } .shop-tools input { flex: 1 0 100%; } .shop-tools select { flex: 1 1 30%; } .asks li { grid-template-columns: minmax(0, 1fr); } .shop-page { padding: 8px 12px 22px; } .shop-top { margin-left: 0; } }
 /* The terminal measures its box without the padding, or its last line is cut. */
 .term { box-sizing: content-box; }

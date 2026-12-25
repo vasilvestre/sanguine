@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
@@ -10,16 +10,16 @@
 <link rel="manifest" href="/app.webmanifest" crossorigin="use-credentials">
 </head>
 <body>
-<main id="desk"><canvas id="wall" aria-hidden="true"></canvas><p id="empty" hidden>Rien d'ouvert ici. <kbd>Alt K</kbd> pour le menu, <kbd>Alt H</kbd> pour les raccourcis.</p></main>
-<nav id="bar" aria-label="Barre des tâches">
-  <button id="start" aria-expanded="false" aria-controls="menu">Ouvrir</button>
+<main id="desk"><canvas id="wall" aria-hidden="true"></canvas><p id="empty" hidden>Nothing open here. <kbd>Alt K</kbd> for the menu, <kbd>Alt H</kbd> for the shortcuts.</p></main>
+<nav id="bar" aria-label="Taskbar">
+  <button id="start" aria-expanded="false" aria-controls="menu">Open</button>
   <div id="spaces"></div>
   <div id="tasks"></div>
   <span id="place"></span>
   <span id="clock"></span>
 </nav>
 <section id="menu" hidden aria-label="Menu">
-  <input id="query" role="combobox" aria-expanded="true" aria-controls="found" autocomplete="off" spellcheck="false" placeholder="App, note, fichier ou commande" aria-label="Chercher">
+  <input id="query" role="combobox" aria-expanded="true" aria-controls="found" autocomplete="off" spellcheck="false" placeholder="App, note, file or command" aria-label="Search">
   <div id="found" role="listbox"></div>
 </section>
 <div id="toast" role="status"></div>

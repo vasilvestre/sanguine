@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanguine: a desktop you share with your coding agents</title>
+<meta name="description" content="A tiling desktop in the browser, on top of your project folder, shared between you, Claude and OpenCode. Try it without installing anything.">
+<meta property="og:title" content="Sanguine">
+<meta property="og:description" content="A tiling desktop in the browser, shared between you, Claude and OpenCode.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://vasilvestre.dev/sanguine/shots/desk.png">
+<link rel="icon" href="icon.svg">
+<style>
+@font-face { font-family: UI; src: url(demo/vendor/ui.woff2); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: Mono; src: url(demo/vendor/mono.woff2); font-weight: 100 800; font-display: swap; }
+:root { color-scheme: light dark; --paper: #dcd8dd; --sheet: #f8f6f8; --edge: #c6bfc7; --ink: #2b1a20; --soft: #5f4d55; --chalk: #a8321f; --onchalk: #fff; --night: #21151a; --nightink: #efe4e8; }
+@media (prefers-color-scheme: dark) { :root { --paper: #1b1013; --sheet: #291a1e; --edge: #4a343a; --ink: #f1e6e8; --soft: #b59ca3; --chalk: #e2654d; --onchalk: #230d08; --night: #10080a; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 17px/1.6 UI, system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+.in { width: min(1080px, 100% - 40px); margin-inline: auto; }
+header { display: flex; align-items: center; gap: 12px; padding: 20px 0; }
+header img { width: 34px; height: 34px; } header b { font-size: 19px; margin-right: auto; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--chalk); outline-offset: 3px; border-radius: 4px; }
+h1 { font-size: clamp(38px, 7.2vw, 76px); line-height: 1.02; letter-spacing: -.035em; font-weight: 800; margin: 5vh 0 20px; max-width: 14ch; text-wrap: balance; }
+h2 { font-size: clamp(26px, 3.6vw, 36px); line-height: 1.15; letter-spacing: -.02em; margin: 0 0 12px; text-wrap: balance; }
+.lead { font-size: clamp(18px, 2.2vw, 21px); line-height: 1.5; max-width: 40em; margin: 0 0 28px; }
+.go { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+.go a { padding: 12px 22px; border-radius: 8px; font-weight: 650; text-decoration: none; border: 1px solid var(--chalk); }
+.go a:first-child { background: var(--chalk); color: var(--onchalk); } .go a:hover { text-decoration: underline; }
+video, .shot { display: block; width: 100%; height: auto; border: 1px solid var(--edge); border-radius: 10px; background: var(--night); }
+section { padding: 72px 0 0; } section p { max-width: 38em; margin: 0 0 14px; } .soft { color: var(--soft); }
+.two { display: grid; grid-template-columns: 5fr 7fr; gap: 20px 44px; align-items: center; }
+code, pre { font-family: Mono, monospace; font-size: .86em; } pre { background: var(--night); color: var(--nightink); padding: 18px 20px; border-radius: 10px; overflow-x: auto; line-height: 1.7; margin: 18px 0; }
+ul { padding-left: 1.2em; max-width: 42em; } li { margin: 6px 0; }
+footer { margin-top: 90px; border-top: 1px solid var(--edge); padding: 24px 0 40px; color: var(--soft); display: flex; flex-wrap: wrap; gap: 8px 24px; }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } section { padding-top: 56px; } }
+</style>
+</head>
+<body>
+<div class="in">
+<header><img src="icon.svg" alt=""><b>Sanguine</b><a href="https://github.com/vasilvestre/sanguine">GitHub</a></header>
+<main>
+<h1>A desktop you share with your agents</h1>
+<p class="lead">Sanguine is a tiling desktop in the browser, on top of your project folder. You, Claude and OpenCode see the same files, terminals, notes and database.</p>
+<div class="go"><a href="demo/">Try it in your browser</a><a href="https://github.com/vasilvestre/sanguine#run-it">Install it</a></div>
+<video src="sanguine.mp4" poster="shots/desk.png" width="1920" height="1080" controls muted playsinline preload="metadata" aria-label="Silent tour of the Sanguine demo: installing a program, running it, reading a database and opening the Store"></video>
+
+<section class="two">
+<div><h2>Everyone works in plain sight</h2>
+<p>Agents get their own workspace. Their terminals open there, where you can watch every command, and they write to a journal you all read.</p>
+<p>Your terminals stay private until you share them.</p></div>
+<img class="shot" src="shots/desk.png" width="1280" height="800" alt="Four tiled windows: a terminal, files, the journal and a SQLite table" loading="lazy">
+</section>
+
+<section class="two">
+<div><h2>Nothing installs before you say so</h2>
+<p>The Store lists Blood packages from Blood Bank and Blood Watch, and reads any GitHub repository from its URL.</p>
+<p>Before anything runs, you see the access a package asks for, the exact commit and the exact commands.</p></div>
+<img class="shot" src="shots/store.png" width="1000" height="750" alt="The Store's confirmation screen, listing requested access and commands" loading="lazy">
+</section>
+
+<section class="two">
+<div><h2>The demo runs real programs</h2>
+<p>Thirteen command-line apps from the <a href="https://github.com/anomalyco/blood">Blood</a> repository are compiled to WebAssembly: a JSON query tool, a searcher, a SQLite client and more. Work OS, a tiny office for coding agents, opens in a window.</p>
+<p>There is no server behind it. Your files are temporary and stay in your tab, and Reset puts everything back.</p></div>
+<img class="shot" src="shots/work-os.png" width="1280" height="800" alt="Work OS open in a Sanguine window, showing an isometric office" loading="lazy">
+</section>
+
+<section>
+<h2>Run it on your own project</h2>
+<p>You need Linux or macOS, and Node 22.13 or later.</p>
+<pre><code>git clone https://github.com/vasilvestre/sanguine
+cd sanguine
+npm install
+npm start -- ~/my-project</code></pre>
+<p>Then <a href="https://github.com/vasilvestre/sanguine#connect-the-agents">connect Claude Code or OpenCode</a>.</p>
+</section>
+
+<section>
+<h2>What to know first</h2>
+<ul>
+<li>Sanguine is an early version, and gives a shell on your machine to whoever has its link. It only listens on your computer.</li>
+<li>“Private” is a rule of the desktop, not a cage. An agent you start keeps your account's rights.</li>
+<li>In the demo, the terminal is a small shell written for it, not bash. No agent is connected, and the agent messages are labelled examples.</li>
+</ul>
+</section>
+</main>
+<footer><span>MIT licence</span><a href="demo/licenses.txt">Third-party licences</a><a href="https://github.com/vasilvestre/sanguine">Source</a><a href="https://github.com/anomalyco/blood">Blood</a><a href="https://github.com/vasilvestre/bloodwork">Work OS</a></footer>
+</div>
+</body>
+</html>

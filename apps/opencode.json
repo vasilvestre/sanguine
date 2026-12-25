@@ -1,1 +1,1 @@
-{ "name": "OpenCode", "kind": "tui", "order": 10, "command": ["opencode"], "thorn": "opencode", "about": "L’agent d’Anomaly" }
+{ "name": "OpenCode", "kind": "tui", "order": 10, "command": ["opencode"], "thorn": "opencode", "about": "Anomaly’s agent" }

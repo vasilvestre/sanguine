@@ -22,7 +22,7 @@ export function terminals(root, emit) {
     proc.onData(d => { t.last = Date.now(); screen.write(d); emit("term", { id, data: d }) })
     proc.onExit(({ exitCode }) => {
       t.done = true
-      const d = `\r\n\x1b[2m[terminé, code ${exitCode}]\x1b[0m\r\n`
+      const d = `\r\n\x1b[2m[ended, code ${exitCode}]\x1b[0m\r\n`
       screen.write(d); emit("term", { id, data: d }); emit("state")
     })
     return t

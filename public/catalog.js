@@ -3,6 +3,7 @@
 const WATCH = "https://blood-watch.kit-langton.workers.dev/data/repos.csv", BANK = "https://bloodbank.console.so/"
 export const CAPS = ["Fs", "Net", "Process", "Env", "Db", "Stdio", "Tty", "Clock", "Random", "Scheduler"]
 // Also used in `access`: Native (native code), Build (compiles C), Unknown (part of the access can't be read).
+const LIBRARY = "This is a library: other programs use it, and it has nothing to launch. It can't be installed as an app."
 const SHA = /^[0-9a-f]{40}$/, REF = /^[\w][\w.\/@+-]{0,120}$/
 const bad = (message, status = 400) => Object.assign(new Error(message), { status })
 // Control and bidirectional characters could disguise a name or a command.
@@ -17,13 +18,13 @@ const licence = v => { const s = clip(v, 60); return /^(not stated|noassertion|n
 
 async function get(fetch, url, max, headers) {
   const r = await fetch(url, { headers, signal: AbortSignal.timeout(20000) })
-  if (!r.ok) throw Object.assign(bad(`réponse ${r.status}`, 502), { http: r.status, limited: r.headers.get("x-ratelimit-remaining") === "0" || r.status === 429 })
+  if (!r.ok) throw Object.assign(bad(`status ${r.status}`, 502), { http: r.status, limited: r.headers.get("x-ratelimit-remaining") === "0" || r.status === 429 })
   const reader = r.body.getReader(), text = new TextDecoder()
   let out = "", size = 0
   for (;;) {
     const { done, value } = await reader.read()
     if (done) return out + text.decode()
-    if ((size += value.length) > max) { reader.cancel().catch(() => {}); throw bad("réponse trop grosse", 502) }
+    if ((size += value.length) > max) { reader.cancel().catch(() => {}); throw bad("response too large", 502) }
     out += text.decode(value, { stream: true })
   }
 }
@@ -43,7 +44,7 @@ export function parseCsv(text) {
 }
 export function readWatch(text) {
   const [head = [], ...rows] = parseCsv(text), at = Object.fromEntries(head.map((h, i) => [h.trim(), i]))
-  if (at.repository === undefined) throw bad("format inattendu", 502)
+  if (at.repository === undefined) throw bad("unexpected format", 502)
   return rows.slice(0, 20000).filter(r => okRepo(r[at.repository])).map(r => {
     const repo = r[at.repository], ref = SHA.test(r[at.commit]) ? r[at.commit] : ""
     return { id: idOf(repo, ""), name: repo.split("/")[1], repo, path: "", ref, commit: ref, url: link(repo, ref), about: "", source: "watch", stars: count(r[at.stars]), license: licence(r[at.license]), updated: date(r[at.pushed_at]), status: "", access: null, runnable: false }
@@ -52,11 +53,12 @@ export function readWatch(text) {
 const entities = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" }
 const unescape = s => s.replace(/<[^>]*>/g, "").replace(/&(?:#(\d{1,7})|#x([\da-f]{1,6})|(\w+));/gi, (all, d, x, n) => { const c = d ? +d : x ? parseInt(x, 16) : 0; return n ? entities[n] ?? all : c > 0 && c < 0x110000 ? String.fromCodePoint(c) : "" })
 const states = new Set(["works", "fails", "no-install", "unchecked"])
-const banked = (repo, path, ref, more) => ({ id: idOf(repo, path), repo, path, ref, commit: SHA.test(ref) ? ref : "", url: link(repo, ref, path), source: "bank", runnable: false, ...more })
+const banked = (repo, path, ref, more) => ({ id: idOf(repo, path), repo, path, ref, commit: SHA.test(ref) ? ref : "", url: link(repo, ref, path), source: "bank", runnable: false, library: true, why: LIBRARY, ...more })
+// Blood Bank only lists packages whose package.blood names no program to run (its about page says so): all are libraries.
 // The site's own search data: exact access and the exact version that was tested.
 export function readBank(text) {
   const { packages } = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1))
-  if (!Array.isArray(packages)) throw bad("format inattendu", 502)
+  if (!Array.isArray(packages)) throw bad("unexpected format", 502)
   return packages.slice(0, 20000).flatMap(p => {
     if (!p || !okRepo(p.repo)) return []
     const command = String(p.command ?? ""), [, treeRef = "", treePath = ""] = /^https:\/\/github\.com\/[^/]+\/[^/]+\/tree\/([^/]+)\/?(.*)$/.exec(p.source) || []
@@ -76,11 +78,11 @@ export function readBankPage(html) {
     const status = /class="st ([\w-]+)"/.exec(row)?.[1]
     out.push(banked(repo, path, "", { name: part(/<b>([\s\S]*?)<\/b>/).slice(0, 80) || name, about: part(/class="d">([\s\S]*?)<\/span>/), stars: 0, license: "", updated: "", status: states.has(status) ? status : "", access: /data-tip="Type O\|/.test(row) ? [] : null }))
   }
-  if (!out.length) throw bad("format inattendu", 502)
+  if (!out.length) throw bad("unexpected format", 502)
   return out
 }
 export async function catalog(fetch) {
-  const errors = [], from = (name, job) => job.catch(e => { errors.push(`${name} ne répond pas (${clip(e.message, 120)}). Ses paquets manquent dans la liste.`); return [] })
+  const errors = [], from = (name, job) => job.catch(e => { errors.push(`${name} is not answering (${clip(e.message, 120)}). Its packages are missing from the list.`); return [] })
   const [watch, bank] = await Promise.all([
     from("Blood Watch", get(fetch, WATCH, 8e6).then(readWatch)),
     from("Blood Bank", get(fetch, BANK + "packages.js", 8e6).then(readBank).catch(() => get(fetch, BANK, 8e6).then(readBankPage))),
@@ -99,7 +101,7 @@ export async function catalog(fetch) {
 // ---- package.blood -----------------------------------------------------------
 // Reads the literal subset of Blood that manifests use. Anything else throws, and the access is then unknown.
 export function parseManifest(text) {
-  if (text.length > 65536) throw bad("package.blood trop gros")
+  if (text.length > 65536) throw bad("package.blood is too large")
   const tokens = []; let end = 0
   for (const m of text.matchAll(/\s+|\/\/[^\n]*|"((?:[^"\\\n]|\\.)*)"|([A-Za-z_]\w*)|(-?\d[\w.]*)|([{}[\]():,.])/g)) {
     if (m.index !== end) break
@@ -107,12 +109,12 @@ export function parseManifest(text) {
     if (m[1] !== undefined) tokens.push({ s: m[1].replace(/\\(.)/g, (_, c) => ({ n: "\n", t: "\t" })[c] ?? c) })
     else if (m[2] || m[3] || m[4]) tokens.push({ w: m[2], n: m[3], p: m[4] })
   }
-  if (end !== text.length) throw bad("package.blood illisible")
+  if (end !== text.length) throw bad("package.blood can't be read")
   let i = 0
-  const is = p => tokens[i]?.p === p, eat = p => is(p) && !!++i, need = p => { if (!eat(p)) throw bad("package.blood illisible") }
-  const word = () => { const w = tokens[i++]?.w; if (!w) throw bad("package.blood illisible"); return w }
+  const is = p => tokens[i]?.p === p, eat = p => is(p) && !!++i, need = p => { if (!eat(p)) throw bad("package.blood can't be read") }
+  const word = () => { const w = tokens[i++]?.w; if (!w) throw bad("package.blood can't be read"); return w }
   function value(depth) {
-    if (depth > 20 || !tokens[i]) throw bad("package.blood illisible")
+    if (depth > 20 || !tokens[i]) throw bad("package.blood can't be read")
     const t = tokens[i]
     if (t.s !== undefined) { i++; return t.s }
     if (t.n) { i++; return Number(t.n) }
@@ -121,13 +123,13 @@ export function parseManifest(text) {
     if (eat(".")) node.type = "."
     node.type += word(); while (eat(".")) node.type += "." + word()
     if (eat("(")) { node.fields.value = value(depth + 1); eat(","); need(")") }
-    else if (eat("{")) while (!eat("}")) { const k = word(); need(":"); if (k in node.fields) throw bad("package.blood illisible"); node.fields[k] = value(depth + 1); eat(",") }
+    else if (eat("{")) while (!eat("}")) { const k = word(); need(":"); if (k in node.fields) throw bad("package.blood can't be read"); node.fields[k] = value(depth + 1); eat(",") }
     return node
   }
   const out = []; while (i < tokens.length) out.push(value(0))
   return out
 }
-const top = (text, type) => { const n = parseManifest(text).find(n => n.type === type); if (!n) throw bad("package.blood illisible"); return n.fields }
+const top = (text, type) => { const n = parseManifest(text).find(n => n.type === type); if (!n) throw bad("package.blood can't be read"); return n.fields }
 const list = v => Array.isArray(v) ? v : []
 const isTrue = v => v?.type === "true"
 export function readManifest(text, workspace, main = "") {
@@ -166,7 +168,7 @@ export function parseUrl(url) {
   const m = typeof url === "string" && url.length < 600 && /^https:\/\/github\.com\/([^/?#\s]+)\/([^/?#\s]+?)(?:\.git)?(?:\/tree\/([^/?#\s]+)((?:\/[^/?#\s]+)*))?\/?$/i.exec(url.trim())
   let ref = "", path = ""
   try { if (m?.[3]) { ref = decodeURIComponent(m[3]); path = decodeURIComponent(m[4].slice(1)) } } catch { ref = "\0" }
-  if (!m || !okRepo(`${m[1]}/${m[2]}`) || (m[3] && !REF.test(ref)) || ref.includes("..") || !okPath(path)) throw bad("Donne l'adresse d'un dépôt GitHub, comme https://github.com/proprietaire/depot")
+  if (!m || !okRepo(`${m[1]}/${m[2]}`) || (m[3] && !REF.test(ref)) || ref.includes("..") || !okPath(path)) throw bad("Give the address of a GitHub repository, like https://github.com/owner/repo")
   return { repo: `${m[1]}/${m[2]}`, ref, path, id: idOf(`${m[1]}/${m[2]}`, path) }
 }
 // `known` is what a directory says about the package. Its test result only holds for the version it tested.
@@ -174,11 +176,11 @@ export async function inspect(fetch, url, known) {
   const want = parseUrl(url), { ref, path } = want
   if (known?.id !== want.id) known = undefined
   let repo = known?.repo ?? want.repo, meta
-  const github = (route, max, accept = "application/vnd.github+json") => get(fetch, `https://api.github.com/repos/${repo}${route}`, max, { Accept: accept }).catch(e => { throw e.limited ? bad("GitHub limite les lectures anonymes. Réessaie dans une heure.", 429) : e.http === 404 || e.http === 422 ? bad("Dépôt ou version introuvable sur GitHub. Il est peut-être privé.", 404) : bad(`GitHub ne répond pas (${clip(e.message, 120)})`, 502) })
-  if (!known) { try { meta = JSON.parse(await github("", 2e6)) } catch (e) { throw e.status ? e : bad("Réponse de GitHub illisible", 502) } if (okRepo(meta?.full_name)) repo = meta.full_name }
+  const github = (route, max, accept = "application/vnd.github+json") => get(fetch, `https://api.github.com/repos/${repo}${route}`, max, { Accept: accept }).catch(e => { throw e.limited ? bad("GitHub limits anonymous reads. Try again in an hour.", 429) : e.http === 404 || e.http === 422 ? bad("Repository or version not found on GitHub. It may be private.", 404) : bad(`GitHub is not answering (${clip(e.message, 120)})`, 502) })
+  if (!known) { try { meta = JSON.parse(await github("", 2e6)) } catch (e) { throw e.status ? e : bad("GitHub's answer can't be read", 502) } if (okRepo(meta?.full_name)) repo = meta.full_name }
   const commit = SHA.test(ref) ? ref : (await github(`/commits/${encodeURIComponent(ref || "HEAD")}`, 1000, "application/vnd.github.sha")).trim()
-  if (!SHA.test(commit)) throw bad("GitHub n'a pas donné de commit", 502)
-  const raw = (file, max = 65536) => get(fetch, `https://raw.githubusercontent.com/${repo}/${commit}/${file}`, max).catch(e => { if (e.http === 404) return null; throw bad(`Impossible de lire ${file} (${clip(e.message, 120)})`, 502) })
+  if (!SHA.test(commit)) throw bad("GitHub gave no commit", 502)
+  const raw = (file, max = 65536) => get(fetch, `https://raw.githubusercontent.com/${repo}/${commit}/${file}`, max).catch(e => { if (e.http === 404) return null; throw bad(`Can't read ${file} (${clip(e.message, 120)})`, 502) })
   const here = path ? path + "/" : "", same = known && known.ref && (known.ref === ref || known.ref === commit)
   const pkg = {
     id: idOf(repo, path), name: known?.name ?? (path || repo).split("/").pop(), repo, path, ref: commit, commit, url: link(repo, commit, path), about: known?.about || clip(meta?.description, 300),
@@ -190,11 +192,11 @@ export async function inspect(fetch, url, known) {
     // A repository of several packages: list them, the user picks one.
     let files = []; try { files = list(JSON.parse(await github(`/git/trees/${commit}?recursive=1`, 2e7)).tree) } catch (e) { if (e.status) throw e }
     pkg.members = files.map(f => f?.path).filter(f => typeof f === "string" && f.startsWith(here) && f.endsWith("/package.blood")).map(f => f.slice(0, -14)).filter(okPath).slice(0, 200).map(p => ({ path: p, url: link(repo, commit, p) }))
-    pkg.why = pkg.members.length ? "Ce dépôt contient plusieurs paquets. Choisis celui que tu veux." : "Pas de fichier package.blood ici : ce n'est pas un paquet Blood installable."
+    pkg.why = pkg.members.length ? "This repository holds several packages. Pick the one you want." : "There is no package.blood file here, so this is not a Blood package that can be installed."
     return pkg
   }
   let m
-  try { m = readManifest(text, workspace) } catch { pkg.why = "Son fichier package.blood n'a pas pu être lu, donc ses accès sont inconnus."; pkg.access = null; return pkg }
+  try { m = readManifest(text, workspace) } catch { pkg.why = "Its package.blood file couldn't be read, so its access is unknown."; pkg.access = null; return pkg }
   if (m.entry) {
     const [main, lock, rootLock] = await Promise.all([raw(`${here}${m.src ? m.src + "/" : ""}main.blood`, 3e5).catch(() => null), raw(here + "package.lock", 4e6).catch(() => null), path ? raw("package.lock", 4e6).catch(() => null) : null])
     if (main) m = readManifest(text, workspace, main)
@@ -205,7 +207,7 @@ export async function inspect(fetch, url, known) {
   const all = new Set([...(access ?? ["Unknown"]), ...(pkg.access ?? [])])
   if (same && Array.isArray(known.access) && !known.access.includes("Unknown")) all.delete("Unknown")
   Object.assign(pkg, more, { name: name || pkg.name, access: all.size === 1 && all.has("Unknown") ? null : [...all], runnable: !!m.entry })
-  if (!m.entry) pkg.why = "C'est une bibliothèque : elle sert à d'autres programmes et n'a rien à lancer. Elle ne s'installe pas comme une app."
+  if (!m.entry) Object.assign(pkg, { library: true, why: LIBRARY })
   return pkg
 }
 export const detail = (fetch, pkg) => inspect(fetch, pkg.url, pkg)

@@ -13,24 +13,24 @@ export function files(root) {
     for (;;) {
       try { probe = await fs.realpath(probe); break } catch (e) {
         if (e.code !== "ENOENT") throw e
-        if (await fs.lstat(probe).catch(() => null)) throw new Oops("Lien symbolique cassé")
+        if (await fs.lstat(probe).catch(() => null)) throw new Oops("Broken symbolic link")
         tail.unshift(path.basename(probe)); probe = path.dirname(probe)
       }
     }
     const real = path.join(probe, ...tail)
-    if (real !== root && !real.startsWith(root + path.sep)) throw new Oops("Ce chemin sort de l'espace de travail", 403)
+    if (real !== root && !real.startsWith(root + path.sep)) throw new Oops("This path leaves the workspace", 403)
     const r = path.relative(root, real)
-    if (r === ".sanguine" || r.startsWith(".sanguine" + path.sep)) throw new Oops("Dossier interne de Sanguine", 403)
+    if (r === ".sanguine" || r.startsWith(".sanguine" + path.sep)) throw new Oops("Sanguine's internal folder", 403)
     return real
   }
-  const notRoot = p => { if (p === root) throw new Oops("Impossible sur la racine"); return p }
+  const notRoot = p => { if (p === root) throw new Oops("Not possible on the root folder"); return p }
   // Renames and deletions act on the entry itself, not on what a link points to.
   const entry = async rel => {
     const full = path.resolve(root, "./" + rel)
-    if (full === root) throw new Oops("Impossible sur la racine")
+    if (full === root) throw new Oops("Not possible on the root folder")
     return notRoot(path.join(await inside(path.relative(root, path.dirname(full))), path.basename(full)))
   }
-  const guard = p => { if (p === path.join(root, ".sanguine")) throw new Oops("Dossier interne de Sanguine", 403); return p }
+  const guard = p => { if (p === path.join(root, ".sanguine")) throw new Oops("Sanguine's internal folder", 403); return p }
 
   let index = { at: 0, list: [] }
   const skip = new Set(["node_modules", ".git", ".sanguine", ".hemalith", "target", "dist", ".blood"])
@@ -66,22 +66,22 @@ export function files(root) {
     },
     async read(rel) {
       const p = await inside(rel), st = await fs.stat(p)
-      if (!st.isFile()) throw new Oops("Ce n'est pas un fichier")
-      if (st.size > MAX_TEXT) throw new Oops("Fichier trop gros pour l'éditeur (1 Mo max)", 413)
+      if (!st.isFile()) throw new Oops("Not a file")
+      if (st.size > MAX_TEXT) throw new Oops("File too large for the editor (1 MB max)", 413)
       const buf = await fs.readFile(p)
-      if (buf.includes(0)) throw new Oops("Fichier binaire", 415)
+      if (buf.includes(0)) throw new Oops("Binary file", 415)
       return { text: buf.toString("utf8"), mtime: st.mtimeMs }
     },
     async write(rel, text, mtime) {
       const p = notRoot(await inside(rel)), st = await fs.stat(p).catch(() => null)
-      if (st && mtime !== st.mtimeMs) throw new Oops("Le fichier a changé entre-temps", 409)
+      if (st && mtime !== st.mtimeMs) throw new Oops("The file changed in the meantime", 409)
       await fs.writeFile(p, text, st ? undefined : { flag: "wx" })
       return { mtime: (await fs.stat(p)).mtimeMs }
     },
     async mkdir(rel) { await fs.mkdir(notRoot(await inside(rel))); return {} },
     async rename(rel, to) {
       const a = guard(await entry(rel)), b = guard(await entry(to))
-      if (await fs.lstat(b).catch(() => null)) throw new Oops("Ce nom est déjà pris", 409)
+      if (await fs.lstat(b).catch(() => null)) throw new Oops("This name is already taken", 409)
       await fs.rename(a, b); return {}
     },
     async trash(rel) {

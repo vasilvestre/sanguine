@@ -1,0 +1,220 @@
+[
+  {
+    "name": "bmd",
+    "file": "bmd.wasm",
+    "bytes": 1015344,
+    "about": "Shows a Markdown document in the terminal, or converts it to HTML.",
+    "access": [
+      "Fs",
+      "Env",
+      "Stdio",
+      "Process",
+      "Native"
+    ],
+    "example": "bmd notes/plan.md",
+    "version": "0.1.0",
+    "license": "MIT"
+  },
+  {
+    "name": "bjq",
+    "file": "bjq.wasm",
+    "bytes": 3113205,
+    "about": "Queries and transforms JSON, like jq.",
+    "access": [
+      "Fs",
+      "Env",
+      "Stdio",
+      "Process",
+      "Clock",
+      "Native"
+    ],
+    "example": "bjq -c 'group_by(.city) | map({city: .[0].city, orders: length})' data/orders.json",
+    "version": "0.1.2",
+    "license": "MIT"
+  },
+  {
+    "name": "bgrep",
+    "file": "bgrep.wasm",
+    "bytes": 3199142,
+    "about": "Searches for text in every file of a folder, like ripgrep.",
+    "access": [
+      "Fs",
+      "Env",
+      "Stdio",
+      "Process",
+      "Clock",
+      "Scheduler",
+      "Native"
+    ],
+    "example": "bgrep -n ERROR logs",
+    "version": "0.1.9",
+    "license": "MIT"
+  },
+  {
+    "name": "bsqlite",
+    "file": "bsqlite.wasm",
+    "bytes": 4556208,
+    "about": "Reads and changes a SQLite database with SQL.",
+    "access": [
+      "Fs",
+      "Env",
+      "Stdio",
+      "Process",
+      "Clock"
+    ],
+    "example": "bsqlite --header data/workshop.db \"SELECT city, COUNT(*) AS customers FROM customers GROUP BY city\"",
+    "version": "0.1.0",
+    "license": "MIT"
+  },
+  {
+    "name": "bbat",
+    "file": "bbat.wasm",
+    "bytes": 932225,
+    "about": "Shows a file with line numbers and coloured code.",
+    "access": [
+      "Fs",
+      "Env",
+      "Stdio",
+      "Process",
+      "Tty",
+      "Native"
+    ],
+    "example": "bbat src/total.js",
+    "version": "0.1.0",
+    "license": "MIT"
+  },
+  {
+    "name": "bfd",
+    "file": "bfd.wasm",
+    "bytes": 1802809,
+    "about": "Finds files by name or extension, like fd.",
+    "access": [
+      "Fs",
+      "Env",
+      "Stdio",
+      "Process",
+      "Clock",
+      "Scheduler",
+      "Native"
+    ],
+    "example": "bfd -e md",
+    "version": "0.1.5",
+    "license": "MIT"
+  },
+  {
+    "name": "bcsv",
+    "file": "bcsv.wasm",
+    "bytes": 1411967,
+    "about": "Counts, filters and converts CSV files.",
+    "access": [
+      "Fs",
+      "Env",
+      "Stdio",
+      "Process",
+      "Scheduler",
+      "Native"
+    ],
+    "example": "bcsv filter quantity \"<\" 10 data/stock.csv",
+    "version": "0.1.3",
+    "license": "MIT"
+  },
+  {
+    "name": "btoml",
+    "file": "btoml.wasm",
+    "bytes": 1214321,
+    "about": "Reads and edits a TOML file without losing its comments.",
+    "access": [
+      "Fs",
+      "Env",
+      "Stdio",
+      "Process"
+    ],
+    "example": "btoml --get workshop.name config.toml",
+    "version": "0.2.0",
+    "license": "MIT"
+  },
+  {
+    "name": "bsort",
+    "file": "bsort.wasm",
+    "bytes": 572955,
+    "about": "Sorts the lines of a file, like sort.",
+    "access": [
+      "Fs",
+      "Env",
+      "Stdio",
+      "Process",
+      "Scheduler",
+      "Native"
+    ],
+    "example": "bsort -t , -k 4 -n data/stock.csv",
+    "version": "0.1.1",
+    "license": "MIT"
+  },
+  {
+    "name": "bsed",
+    "file": "bsed.wasm",
+    "bytes": 1122540,
+    "about": "Replaces or extracts text line by line, like sed.",
+    "access": [
+      "Fs",
+      "Env",
+      "Stdio",
+      "Process",
+      "Native"
+    ],
+    "example": "bsed -n '/ERROR/p' logs/server.log",
+    "version": "0.1.0",
+    "license": "MIT"
+  },
+  {
+    "name": "bdiff",
+    "file": "bdiff.wasm",
+    "bytes": 895874,
+    "about": "Shows the differences between two files.",
+    "access": [
+      "Fs",
+      "Env",
+      "Stdio",
+      "Clock",
+      "Scheduler",
+      "Native"
+    ],
+    "example": "bdiff -u notes/ideas.md notes/plan.md",
+    "version": "0.2.3",
+    "license": "MIT"
+  },
+  {
+    "name": "bwc",
+    "file": "bwc.wasm",
+    "bytes": 655640,
+    "about": "Counts lines, words and bytes, like wc.",
+    "access": [
+      "Fs",
+      "Env",
+      "Stdio",
+      "Process",
+      "Scheduler",
+      "Native"
+    ],
+    "example": "bwc notes/plan.md README.md",
+    "version": "0.1.0",
+    "license": "MIT"
+  },
+  {
+    "name": "bhash",
+    "file": "bhash.wasm",
+    "bytes": 663750,
+    "about": "Computes or checks a file's BLAKE3 or SHA-256 checksum. Not audited.",
+    "access": [
+      "Fs",
+      "Env",
+      "Stdio",
+      "Process",
+      "Scheduler",
+      "Native"
+    ],
+    "example": "bhash --sha256 data/stock.csv",
+    "version": "0.1.0",
+    "license": "MIT"
+  }
+]

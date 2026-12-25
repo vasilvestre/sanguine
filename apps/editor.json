@@ -1,1 +1,1 @@
-{ "name": "Éditeur", "kind": "web", "order": 6, "hidden": true, "about": "Fichier texte ou image" }
+{ "name": "Editor", "kind": "web", "order": 6, "hidden": true, "about": "Text file or image" }

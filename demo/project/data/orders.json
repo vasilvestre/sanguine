@@ -1,0 +1,498 @@
+[
+  {
+    "id": "ORD-2026-001",
+    "date": "2026-01-06",
+    "customer": "Kite Bookshop",
+    "city": "Nantes",
+    "items": [
+      { "item": "Metal sharpener", "quantity": 12, "unit_price": 2.40 }
+    ],
+    "total": 28.80,
+    "status": "paid"
+  },
+  {
+    "id": "ORD-2026-002",
+    "date": "2026-01-16",
+    "customer": "Little Bridges School",
+    "city": "Rennes",
+    "items": [
+      { "item": "Graphite pencil 2B", "quantity": 8, "unit_price": 1.30 }
+    ],
+    "total": 10.40,
+    "status": "shipped"
+  },
+  {
+    "id": "ORD-2026-003",
+    "date": "2026-01-20",
+    "customer": "Red Moon Café",
+    "city": "Lyon",
+    "items": [
+      { "item": "Elastic band", "quantity": 6, "unit_price": 0.70 },
+      { "item": "Green coloured pencil", "quantity": 29, "unit_price": 1.80 }
+    ],
+    "total": 56.40,
+    "status": "paid"
+  },
+  {
+    "id": "ORD-2026-004",
+    "date": "2026-01-23",
+    "customer": "Ink and Paper Society",
+    "city": "Bordeaux",
+    "items": [
+      { "item": "Elastic band", "quantity": 11, "unit_price": 0.70 },
+      { "item": "Clothbound notebook", "quantity": 6, "unit_price": 24.00 },
+      { "item": "Wooden ruler 15 cm", "quantity": 13, "unit_price": 1.50 }
+    ],
+    "total": 171.20,
+    "status": "in progress"
+  },
+  {
+    "id": "ORD-2026-005",
+    "date": "2026-01-31",
+    "customer": "Pinch of Salt Shop",
+    "city": "Lille",
+    "items": [
+      { "item": "Graphite pencil HB", "quantity": 22, "unit_price": 1.20 },
+      { "item": "Black coloured pencil", "quantity": 15, "unit_price": 1.80 }
+    ],
+    "total": 53.40,
+    "status": "paid"
+  },
+  {
+    "id": "ORD-2026-006",
+    "date": "2026-02-04",
+    "customer": "Four Winds Library",
+    "city": "Tours",
+    "items": [
+      { "item": "Watercolour pencil", "quantity": 29, "unit_price": 2.60 },
+      { "item": "White eraser", "quantity": 7, "unit_price": 1.10 },
+      { "item": "Metal sharpener", "quantity": 19, "unit_price": 2.40 }
+    ],
+    "total": 128.70,
+    "status": "shipped"
+  },
+  {
+    "id": "ORD-2026-007",
+    "date": "2026-02-11",
+    "customer": "Odds and Ends Studio",
+    "city": "Grenoble",
+    "items": [
+      { "item": "A5 notebook cover", "quantity": 15, "unit_price": 1.90 }
+    ],
+    "total": 28.50,
+    "status": "pending"
+  },
+  {
+    "id": "ORD-2026-008",
+    "date": "2026-02-15",
+    "customer": "Linden Tree School",
+    "city": "Dijon",
+    "items": [
+      { "item": "Green coloured pencil", "quantity": 7, "unit_price": 1.80 },
+      { "item": "White chalk", "quantity": 10, "unit_price": 0.80 },
+      { "item": "A6 bristol pad", "quantity": 8, "unit_price": 5.50 }
+    ],
+    "total": 64.60,
+    "status": "paid"
+  },
+  {
+    "id": "ORD-2026-009",
+    "date": "2026-02-19",
+    "customer": "Fine Feather Grocery",
+    "city": "Angers",
+    "items": [
+      { "item": "Graphite pencil H", "quantity": 24, "unit_price": 1.20 }
+    ],
+    "total": 28.80,
+    "status": "shipped"
+  },
+  {
+    "id": "ORD-2026-010",
+    "date": "2026-03-01",
+    "customer": "Margins Writing Club",
+    "city": "Toulouse",
+    "items": [
+      { "item": "White eraser", "quantity": 11, "unit_price": 1.10 },
+      { "item": "White chalk", "quantity": 3, "unit_price": 0.80 },
+      { "item": "Glue stick", "quantity": 19, "unit_price": 1.60 },
+      { "item": "Green coloured pencil", "quantity": 7, "unit_price": 1.80 }
+    ],
+    "total": 57.50,
+    "status": "pending"
+  },
+  {
+    "id": "ORD-2026-011",
+    "date": "2026-03-10",
+    "customer": "Hilltop Stationery",
+    "city": "Poitiers",
+    "items": [
+      { "item": "Dotted A5 notebook", "quantity": 1, "unit_price": 12.50 }
+    ],
+    "total": 12.50,
+    "status": "paid"
+  },
+  {
+    "id": "ORD-2026-012",
+    "date": "2026-03-18",
+    "customer": "Bel-Air Community Centre",
+    "city": "Brest",
+    "items": [
+      { "item": "Wooden ruler 15 cm", "quantity": 19, "unit_price": 1.50 },
+      { "item": "Graphite pencil H", "quantity": 18, "unit_price": 1.20 },
+      { "item": "Metal sharpener", "quantity": 12, "unit_price": 2.40 },
+      { "item": "Graphite pencil 2B", "quantity": 17, "unit_price": 1.30 }
+    ],
+    "total": 101.00,
+    "status": "cancelled"
+  },
+  {
+    "id": "ORD-2026-013",
+    "date": "2026-03-25",
+    "customer": "Kite Bookshop",
+    "city": "Nantes",
+    "items": [
+      { "item": "Yellow coloured pencil", "quantity": 28, "unit_price": 1.80 },
+      { "item": "Elastic band", "quantity": 8, "unit_price": 0.70 },
+      { "item": "Fine lead refills", "quantity": 15, "unit_price": 2.20 },
+      { "item": "Repositionable labels", "quantity": 14, "unit_price": 1.30 }
+    ],
+    "total": 107.20,
+    "status": "paid"
+  },
+  {
+    "id": "ORD-2026-014",
+    "date": "2026-04-02",
+    "customer": "Little Bridges School",
+    "city": "Rennes",
+    "items": [
+      { "item": "Perforated A5 notebook", "quantity": 5, "unit_price": 9.80 },
+      { "item": "Red coloured pencil", "quantity": 22, "unit_price": 1.80 }
+    ],
+    "total": 88.60,
+    "status": "shipped"
+  },
+  {
+    "id": "ORD-2026-015",
+    "date": "2026-04-07",
+    "customer": "Red Moon Café",
+    "city": "Lyon",
+    "items": [
+      { "item": "Pocket notebook", "quantity": 6, "unit_price": 6.50 },
+      { "item": "Clothbound notebook", "quantity": 8, "unit_price": 24.00 }
+    ],
+    "total": 231.00,
+    "status": "in progress"
+  },
+  {
+    "id": "ORD-2026-016",
+    "date": "2026-04-17",
+    "customer": "Ink and Paper Society",
+    "city": "Bordeaux",
+    "items": [
+      { "item": "A5 notebook cover", "quantity": 10, "unit_price": 1.90 },
+      { "item": "Lined A6 notebook", "quantity": 1, "unit_price": 8.90 },
+      { "item": "Grease pencil", "quantity": 4, "unit_price": 2.40 },
+      { "item": "White eraser", "quantity": 9, "unit_price": 1.10 }
+    ],
+    "total": 47.40,
+    "status": "paid"
+  },
+  {
+    "id": "ORD-2026-017",
+    "date": "2026-04-21",
+    "customer": "Pinch of Salt Shop",
+    "city": "Lille",
+    "items": [
+      { "item": "A6 bristol pad", "quantity": 4, "unit_price": 5.50 }
+    ],
+    "total": 22.00,
+    "status": "shipped"
+  },
+  {
+    "id": "ORD-2026-018",
+    "date": "2026-04-26",
+    "customer": "Four Winds Library",
+    "city": "Tours",
+    "items": [
+      { "item": "Perforated A5 notebook", "quantity": 1, "unit_price": 9.80 }
+    ],
+    "total": 9.80,
+    "status": "pending"
+  },
+  {
+    "id": "ORD-2026-019",
+    "date": "2026-05-03",
+    "customer": "Odds and Ends Studio",
+    "city": "Grenoble",
+    "items": [
+      { "item": "Graphite pencil HB", "quantity": 25, "unit_price": 1.20 },
+      { "item": "Elastic band", "quantity": 14, "unit_price": 0.70 }
+    ],
+    "total": 39.80,
+    "status": "paid"
+  },
+  {
+    "id": "ORD-2026-020",
+    "date": "2026-05-07",
+    "customer": "Linden Tree School",
+    "city": "Dijon",
+    "items": [
+      { "item": "Metal sharpener", "quantity": 8, "unit_price": 2.40 },
+      { "item": "Perforated A5 notebook", "quantity": 3, "unit_price": 9.80 },
+      { "item": "Graphite pencil H", "quantity": 8, "unit_price": 1.20 }
+    ],
+    "total": 58.20,
+    "status": "shipped"
+  },
+  {
+    "id": "ORD-2026-021",
+    "date": "2026-05-12",
+    "customer": "Fine Feather Grocery",
+    "city": "Angers",
+    "items": [
+      { "item": "Graphite pencil 2B", "quantity": 11, "unit_price": 1.30 }
+    ],
+    "total": 14.30,
+    "status": "paid"
+  },
+  {
+    "id": "ORD-2026-022",
+    "date": "2026-05-15",
+    "customer": "Margins Writing Club",
+    "city": "Toulouse",
+    "items": [
+      { "item": "Fine mechanical pencil", "quantity": 14, "unit_price": 4.50 }
+    ],
+    "total": 63.00,
+    "status": "in progress"
+  },
+  {
+    "id": "ORD-2026-023",
+    "date": "2026-05-19",
+    "customer": "Hilltop Stationery",
+    "city": "Poitiers",
+    "items": [
+      { "item": "Watercolour pencil", "quantity": 24, "unit_price": 2.60 },
+      { "item": "Elastic band", "quantity": 3, "unit_price": 0.70 },
+      { "item": "Graphite pencil HB", "quantity": 17, "unit_price": 1.20 },
+      { "item": "Wooden ruler 15 cm", "quantity": 16, "unit_price": 1.50 }
+    ],
+    "total": 108.90,
+    "status": "shipped"
+  },
+  {
+    "id": "ORD-2026-024",
+    "date": "2026-05-29",
+    "customer": "Bel-Air Community Centre",
+    "city": "Brest",
+    "items": [
+      { "item": "A4 sketchbook", "quantity": 5, "unit_price": 18.00 },
+      { "item": "Blue coloured pencil", "quantity": 9, "unit_price": 1.80 }
+    ],
+    "total": 106.20,
+    "status": "paid"
+  },
+  {
+    "id": "ORD-2026-025",
+    "date": "2026-06-03",
+    "customer": "Kite Bookshop",
+    "city": "Nantes",
+    "items": [
+      { "item": "Green coloured pencil", "quantity": 29, "unit_price": 1.80 },
+      { "item": "Elastic band", "quantity": 2, "unit_price": 0.70 }
+    ],
+    "total": 53.60,
+    "status": "pending"
+  },
+  {
+    "id": "ORD-2026-026",
+    "date": "2026-06-11",
+    "customer": "Little Bridges School",
+    "city": "Rennes",
+    "items": [
+      { "item": "Metal sharpener", "quantity": 7, "unit_price": 2.40 },
+      { "item": "Watercolour pencil", "quantity": 24, "unit_price": 2.60 }
+    ],
+    "total": 79.20,
+    "status": "paid"
+  },
+  {
+    "id": "ORD-2026-027",
+    "date": "2026-06-21",
+    "customer": "Red Moon Café",
+    "city": "Lyon",
+    "items": [
+      { "item": "White chalk", "quantity": 2, "unit_price": 0.80 }
+    ],
+    "total": 1.60,
+    "status": "shipped"
+  },
+  {
+    "id": "ORD-2026-028",
+    "date": "2026-06-29",
+    "customer": "Ink and Paper Society",
+    "city": "Bordeaux",
+    "items": [
+      { "item": "Dotted A5 notebook", "quantity": 2, "unit_price": 12.50 },
+      { "item": "A5 planner", "quantity": 8, "unit_price": 16.50 }
+    ],
+    "total": 157.00,
+    "status": "paid"
+  },
+  {
+    "id": "ORD-2026-029",
+    "date": "2026-07-08",
+    "customer": "Pinch of Salt Shop",
+    "city": "Lille",
+    "items": [
+      { "item": "Red coloured pencil", "quantity": 24, "unit_price": 1.80 }
+    ],
+    "total": 43.20,
+    "status": "pending"
+  },
+  {
+    "id": "ORD-2026-030",
+    "date": "2026-07-14",
+    "customer": "Four Winds Library",
+    "city": "Tours",
+    "items": [
+      { "item": "A5 planner", "quantity": 3, "unit_price": 16.50 },
+      { "item": "Elastic band", "quantity": 11, "unit_price": 0.70 },
+      { "item": "Graphite pencil HB", "quantity": 4, "unit_price": 1.20 },
+      { "item": "Clothbound notebook", "quantity": 3, "unit_price": 24.00 }
+    ],
+    "total": 134.00,
+    "status": "shipped"
+  },
+  {
+    "id": "ORD-2026-031",
+    "date": "2026-07-20",
+    "customer": "Odds and Ends Studio",
+    "city": "Grenoble",
+    "items": [
+      { "item": "A4 sketchbook", "quantity": 4, "unit_price": 18.00 },
+      { "item": "Blue coloured pencil", "quantity": 8, "unit_price": 1.80 },
+      { "item": "Metal sharpener", "quantity": 17, "unit_price": 2.40 }
+    ],
+    "total": 127.20,
+    "status": "paid"
+  },
+  {
+    "id": "ORD-2026-032",
+    "date": "2026-07-28",
+    "customer": "Linden Tree School",
+    "city": "Dijon",
+    "items": [
+      { "item": "Metal sharpener", "quantity": 16, "unit_price": 2.40 },
+      { "item": "Perforated A5 notebook", "quantity": 7, "unit_price": 9.80 }
+    ],
+    "total": 107.00,
+    "status": "in progress"
+  },
+  {
+    "id": "ORD-2026-033",
+    "date": "2026-08-07",
+    "customer": "Fine Feather Grocery",
+    "city": "Angers",
+    "items": [
+      { "item": "Clothbound notebook", "quantity": 1, "unit_price": 24.00 },
+      { "item": "Card bookmark", "quantity": 11, "unit_price": 0.60 },
+      { "item": "Wooden ruler 15 cm", "quantity": 5, "unit_price": 1.50 }
+    ],
+    "total": 38.10,
+    "status": "paid"
+  },
+  {
+    "id": "ORD-2026-034",
+    "date": "2026-08-11",
+    "customer": "Margins Writing Club",
+    "city": "Toulouse",
+    "items": [
+      { "item": "Blue coloured pencil", "quantity": 9, "unit_price": 1.80 },
+      { "item": "Red coloured pencil", "quantity": 12, "unit_price": 1.80 },
+      { "item": "A5 notebook cover", "quantity": 16, "unit_price": 1.90 },
+      { "item": "Repositionable labels", "quantity": 7, "unit_price": 1.30 }
+    ],
+    "total": 77.30,
+    "status": "shipped"
+  },
+  {
+    "id": "ORD-2026-035",
+    "date": "2026-08-19",
+    "customer": "Hilltop Stationery",
+    "city": "Poitiers",
+    "items": [
+      { "item": "Glue stick", "quantity": 18, "unit_price": 1.60 },
+      { "item": "White chalk", "quantity": 3, "unit_price": 0.80 },
+      { "item": "Watercolour pencil", "quantity": 15, "unit_price": 2.60 },
+      { "item": "Graphite pencil 2B", "quantity": 4, "unit_price": 1.30 }
+    ],
+    "total": 75.40,
+    "status": "pending"
+  },
+  {
+    "id": "ORD-2026-036",
+    "date": "2026-08-29",
+    "customer": "Bel-Air Community Centre",
+    "city": "Brest",
+    "items": [
+      { "item": "Black coloured pencil", "quantity": 25, "unit_price": 1.80 },
+      { "item": "White eraser", "quantity": 18, "unit_price": 1.10 },
+      { "item": "Perforated A5 notebook", "quantity": 1, "unit_price": 9.80 },
+      { "item": "White chalk", "quantity": 20, "unit_price": 0.80 }
+    ],
+    "total": 90.60,
+    "status": "paid"
+  },
+  {
+    "id": "ORD-2026-037",
+    "date": "2026-09-03",
+    "customer": "Kite Bookshop",
+    "city": "Nantes",
+    "items": [
+      { "item": "Card bookmark", "quantity": 2, "unit_price": 0.60 },
+      { "item": "Black coloured pencil", "quantity": 17, "unit_price": 1.80 },
+      { "item": "Canvas pouch", "quantity": 5, "unit_price": 7.50 }
+    ],
+    "total": 69.30,
+    "status": "shipped"
+  },
+  {
+    "id": "ORD-2026-038",
+    "date": "2026-09-07",
+    "customer": "Little Bridges School",
+    "city": "Rennes",
+    "items": [
+      { "item": "Red coloured pencil", "quantity": 17, "unit_price": 1.80 },
+      { "item": "Dotted A5 notebook", "quantity": 6, "unit_price": 12.50 }
+    ],
+    "total": 105.60,
+    "status": "paid"
+  },
+  {
+    "id": "ORD-2026-039",
+    "date": "2026-09-12",
+    "customer": "Red Moon Café",
+    "city": "Lyon",
+    "items": [
+      { "item": "Fine lead refills", "quantity": 17, "unit_price": 2.20 },
+      { "item": "Card bookmark", "quantity": 4, "unit_price": 0.60 }
+    ],
+    "total": 39.80,
+    "status": "cancelled"
+  },
+  {
+    "id": "ORD-2026-040",
+    "date": "2026-09-17",
+    "customer": "Ink and Paper Society",
+    "city": "Bordeaux",
+    "items": [
+      { "item": "Repositionable labels", "quantity": 4, "unit_price": 1.30 },
+      { "item": "Black coloured pencil", "quantity": 23, "unit_price": 1.80 },
+      { "item": "Fine lead refills", "quantity": 29, "unit_price": 2.20 },
+      { "item": "A6 bristol pad", "quantity": 1, "unit_price": 5.50 }
+    ],
+    "total": 115.90,
+    "status": "paid"
+  }
+]

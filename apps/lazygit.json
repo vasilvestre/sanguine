@@ -1,1 +1,1 @@
-{ "name": "Lazygit", "kind": "tui", "order": 30, "command": ["lazygit"], "thorn": "lazygit", "about": "Git au clavier" }
+{ "name": "Lazygit", "kind": "tui", "order": 30, "command": ["lazygit"], "thorn": "lazygit", "about": "Git from the keyboard" }

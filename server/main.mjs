@@ -59,16 +59,16 @@ const state = () => ({
 })
 function open(appId, by, params = {}, quiet = false) {
   const app = loadApps(priv).find(a => a.id === appId)
-  if (!app) throw new Oops(`Application inconnue : ${appId}`, 404)
+  if (!app) throw new Oops(`Unknown app: ${appId}`, 404)
   const again = windows.find(w => w.app === appId && (app.single || (params.path && w.path === params.path)))
   if (again) { if (by === "toi") again.ws = current; again.z = ++top; again.min = false; emit("state"); return again }
-  if (windows.length >= 30) throw new Oops("Trop de fenêtres ouvertes")
+  if (windows.length >= 30) throw new Oops("Too many open windows")
   const n = windows.filter(w => w.app === appId).length
   const [x, y, w, h] = slots[appId] || slots.terminal
   const win = { id: "w" + nextWin++, app: appId, title: app.name, by, path: params.path, x: Math.max(0, Math.min(x + n * .03, .99 - w)), y: Math.min(y + n * .05, .98 - h), w, h, z: quiet ? top - .5 : ++top, min: false, ws: quiet ? AGENTS : current }
   if (appId === "terminal" || app.kind === "tui") {
     const cmd = app.kind === "tui" ? launch(app) : {}
-    if (!cmd) throw new Oops(`${app.name} n'est pas installé, et Thorn non plus. Installe Thorn : npm i -g @anomaly/thorn`, 424)
+    if (!cmd) throw new Oops(`${app.name} is not installed, and neither is Thorn. Install Thorn: npm i -g @anomaly/thorn`, 424)
     win.term = terms.create({ by, shared: by !== "toi", title: app.name, ...cmd }).id
   }
   windows.push(win); emit("state")
@@ -76,7 +76,7 @@ function open(appId, by, params = {}, quiet = false) {
 }
 // A window for one command the user has just confirmed, such as an installation.
 function start({ title, command, args, done }) {
-  if (windows.length >= 30) throw new Oops("Trop de fenêtres ouvertes")
+  if (windows.length >= 30) throw new Oops("Too many open windows")
   const t = terms.create({ by: "toi", shared: false, title, command, args }), [x, y, w, h] = slots.terminal
   t.proc.onExit(({ exitCode, signal }) => done(exitCode === 0 && !signal))
   windows.push({ id: "w" + nextWin++, app: "installation", title, by: "toi", x, y, w, h, z: ++top, min: false, ws: current, term: t.id }); emit("state")
@@ -97,7 +97,7 @@ let seq = journal.at(-1)?.n ?? 0
 const waiting = new Set()
 function say(by, text) {
   text = String(text ?? "").trim().slice(0, 8000)
-  if (!text) throw new Oops("Message vide")
+  if (!text) throw new Oops("Empty message")
   const m = { n: ++seq, by, text, at: Date.now() }
   journal.push(m); fs.appendFileSync(journalFile, JSON.stringify(m) + "\n")
   emit("message", { message: m }); for (const f of waiting) f()
@@ -120,7 +120,7 @@ async function inbox(agent, seconds) {
 // ---- SQLite --------------------------------------------------------------
 async function sql(rel, query, limit) {
   const file = await fsx.inside(rel)
-  if (!fs.existsSync(file)) throw new Oops("Base introuvable", 404)
+  if (!fs.existsSync(file)) throw new Oops("Database not found", 404)
   const child = spawn(process.execPath, ["--no-warnings", path.join(here, "server/db.mjs")], { stdio: ["pipe", "pipe", "ignore"] })
   let out = "", late = false
   const timer = setTimeout(() => { late = true; child.kill("SIGKILL") }, 8000)
@@ -128,8 +128,8 @@ async function sql(rel, query, limit) {
   child.stdin.on("error", () => {})
   child.stdin.end(JSON.stringify({ file, sql: query, limit: Math.min(1000, limit || 200) }))
   await new Promise(r => child.on("close", r)); clearTimeout(timer)
-  if (late) throw new Oops("Requête arrêtée après 8 secondes", 408)
-  const r = JSON.parse(out || '{"error":"Le lecteur SQLite s\'est arrêté"}')
+  if (late) throw new Oops("Query stopped after 8 seconds", 408)
+  const r = JSON.parse(out || '{"error":"The SQLite reader stopped"}')
   if (r.error) throw new Oops(r.error)
   return r
 }
@@ -137,8 +137,8 @@ async function sql(rel, query, limit) {
 // ---- HTTP ----------------------------------------------------------------
 const agentTerm = id => {
   const t = terms.all.get(id)
-  if (!t) throw new Oops("Terminal introuvable", 404)
-  if (!t.shared) throw new Oops("Ce terminal est privé. Demande à l'utilisateur de le partager.", 403)
+  if (!t) throw new Oops("Terminal not found", 404)
+  if (!t.shared) throw new Oops("This terminal is private. Ask the user to share it.", 403)
   return t
 }
 const api = {
@@ -170,7 +170,7 @@ const api = {
   "POST agent/run": async (q, b, who) => {
     const t = b.terminal ? agentTerm(b.terminal)
       : [...terms.all.values()].find(t => t.by === who && !t.app && terms.idle(t) && !t.done) || terms.all.get(open("terminal", who, {}, true).term)
-    if (t.done) throw new Oops("Ce terminal est terminé")
+    if (t.done) throw new Oops("This terminal has ended")
     return terms.run(t, String(b.command), Math.min(120, Number(b.wait) || 20))
   },
   "GET agent/read": async q => { const t = agentTerm(q.terminal); return { running: !terms.idle(t), output: await terms.text(t, Math.min(500, Number(q.lines) || 60)) } },
@@ -193,37 +193,37 @@ const server = http.createServer(async (req, res) => {
   const reply = (code, body, headers = {}) => { res.writeHead(code, { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "Cache-Control": "no-store", ...headers }); res.end(body) }
   const json = (code, body) => reply(code, JSON.stringify(body), { "Content-Type": "application/json" })
   try {
-    if (!hostOk(req)) return reply(421, "Hôte non autorisé (voir SANGUINE_HOSTS)")
+    if (!hostOk(req)) return reply(421, "Host not allowed (see SANGUINE_HOSTS)")
     const url = new URL(req.url, "http://x"), q = Object.fromEntries(url.searchParams)
     if (url.pathname === "/" && (same(q.token, token) || same(q.token, session))) return reply(302, "", { Location: "/", "Set-Cookie": `sanguine=${q.token}; HttpOnly; SameSite=Strict; Path=/` })
     const bearer = same((req.headers.authorization || "").replace(/^Bearer /, ""), token)
-    if (!bearer && !logged(req)) return reply(401, "Ouvre le lien affiché dans le terminal où tourne Sanguine.", { "Content-Type": "text/plain; charset=utf-8" })
+    if (!bearer && !logged(req)) return reply(401, "Open the link shown in the terminal where Sanguine is running.", { "Content-Type": "text/plain; charset=utf-8" })
     if (url.pathname.startsWith("/api/")) {
-      if (!originOk(req)) return json(403, { error: "Origine refusée" })
+      if (!originOk(req)) return json(403, { error: "Origin refused" })
       if (url.pathname === "/api/raw") {
         const p = await fsx.inside(q.path), type = images[path.extname(p).toLowerCase()]
-        if (!type) throw new Oops("Aperçu réservé aux images", 415)
+        if (!type) throw new Oops("Only images can be previewed", 415)
         const data = await fs.promises.readFile(p)
         return reply(200, data, { "Content-Type": type, "Content-Security-Policy": "sandbox; default-src 'none'; style-src 'unsafe-inline'" })
       }
       const name = `${req.method} ${url.pathname.slice(5)}`, fn = Object.hasOwn(api, name) && api[name]
-      if (!fn) return json(404, { error: "Route inconnue" })
-      if (name.includes(" agent/") && !bearer) return json(403, { error: "Réservé aux agents" })
-      if (/ store\/(install|remove)$/.test(name) && (bearer || !same(cookie(req), session))) return json(403, { error: "Seul l'utilisateur peut installer ou retirer une app, depuis le lien affiché au démarrage de Sanguine" })
+      if (!fn) return json(404, { error: "Unknown route" })
+      if (name.includes(" agent/") && !bearer) return json(403, { error: "For agents only" })
+      if (/ store\/(install|remove)$/.test(name) && (bearer || !same(cookie(req), session))) return json(403, { error: "Only the user can install or remove an app, from the link shown when Sanguine starts" })
       const parts = []; let size = 0
-      for await (const c of req) { size += c.length; if (size > 4e6) throw new Oops("Trop gros", 413); parts.push(c) }
+      for await (const c of req) { size += c.length; if (size > 4e6) throw new Oops("Too large", 413); parts.push(c) }
       let body = {}
-      if (size) try { body = JSON.parse(Buffer.concat(parts)) } catch { throw new Oops("JSON invalide") }
+      if (size) try { body = JSON.parse(Buffer.concat(parts)) } catch { throw new Oops("Invalid JSON") }
       const who = String(req.headers["x-agent"] || "agent").replace(/[^\w .-]/g, "").slice(0, 24) || "agent"
       return json(200, await fn(q, body, who === "toi" ? "agent" : who))
     }
     const file = vendor[url.pathname] || path.join(here, "public", url.pathname === "/" ? "index.html" : path.basename(url.pathname))
-    if (!fs.existsSync(file)) return reply(404, "Introuvable")
+    if (!fs.existsSync(file)) return reply(404, "Not found")
     reply(200, fs.readFileSync(file), { "Content-Type": `${mime[path.extname(file)] || "application/octet-stream"}; charset=utf-8`, "Content-Security-Policy": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'" })
   } catch (e) {
-    const known = { ENOENT: [404, "Introuvable"], EEXIST: [409, "Existe déjà"], EACCES: [403, "Accès refusé"], ENOTDIR: [400, "Ce n'est pas un dossier"], EISDIR: [400, "C'est un dossier"] }[e.code]
+    const known = { ENOENT: [404, "Not found"], EEXIST: [409, "Already exists"], EACCES: [403, "Access denied"], ENOTDIR: [400, "Not a folder"], EISDIR: [400, "This is a folder"] }[e.code]
     if (!(e instanceof Oops) && !known) console.error(e)
-    if (!res.headersSent) json(e.status || known?.[0] || 500, { error: e instanceof Oops ? e.message : known?.[1] || "Erreur interne" })
+    if (!res.headersSent) json(e.status || known?.[0] || 500, { error: e instanceof Oops ? e.message : known?.[1] || "Internal error" })
   }
 })
 
@@ -256,13 +256,13 @@ server.on("upgrade", (req, sock, head) => {
         else if (t && m.type === "input") { if (!t.done) t.proc.write(String(m.data)) }
         else if (t && m.type === "resize") terms.resize(t, m.cols, m.rows)
         else if (t && m.type === "share") { t.shared = !!m.on; emit("state") }
-      } catch (e) { send(ws, "error", { error: e instanceof Oops ? e.message : "Erreur interne" }); if (!(e instanceof Oops)) console.error(e) }
+      } catch (e) { send(ws, "error", { error: e instanceof Oops ? e.message : "Internal error" }); if (!(e instanceof Oops)) console.error(e) }
     })
   })
 })
 
 const info = path.join(priv, "server.json")
-server.on("error", e => { console.error(e.code === "EADDRINUSE" ? `Le port ${port} est pris. Essaie PORT=7374.` : e.message); process.exit(1) })
+server.on("error", e => { console.error(e.code === "EADDRINUSE" ? `Port ${port} is taken. Try PORT=7374.` : e.message); process.exit(1) })
 server.listen(port, "127.0.0.1", () => {
   fs.rmSync(info, { force: true })
   fs.writeFileSync(info, JSON.stringify({ url: `http://127.0.0.1:${port}`, token }), { mode: 0o600 })

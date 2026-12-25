@@ -1,1 +1,1 @@
-{ "name": "bdu", "kind": "tui", "order": 20, "command": ["bdu", "--read-only", "."], "thorn": "recipes/bdu.js", "lang": "Blood", "about": "Espace disque" }
+{ "name": "bdu", "kind": "tui", "order": 20, "command": ["bdu", "--read-only", "."], "thorn": "recipes/bdu.js", "lang": "Blood", "about": "Disk space" }

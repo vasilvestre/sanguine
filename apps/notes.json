@@ -1,1 +1,1 @@
-{ "name": "Notes", "kind": "web", "order": 3, "single": true, "command": ["hemalith-cli"], "thorn": "recipes/hemalith.js", "lang": "Blood", "about": "Notes liées, compatibles Obsidian (moteur Hemalith)" }
+{ "name": "Notes", "kind": "web", "order": 3, "single": true, "command": ["hemalith-cli"], "thorn": "recipes/hemalith.js", "lang": "Blood", "about": "Linked notes, Obsidian compatible (Hemalith engine)" }

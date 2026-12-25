@@ -21,7 +21,7 @@ export function notes(dir, app, changed) {
     const over = why => {
       if (child !== me) return
       child = null; state = "failed"; detail = why || detail
-      for (const w of waiting) w.no(new Oops("Le moteur de notes s'est arrêté : " + detail, 503))
+      for (const w of waiting) w.no(new Oops("The notes engine stopped: " + detail, 503))
       waiting = []; changed()
     }
     me.on("error", e => over(e.message)); me.stdin.on("error", () => {})
@@ -31,7 +31,7 @@ export function notes(dir, app, changed) {
     readline.createInterface({ input: me.stdout }).on("line", l => {
       if (state === "starting") { state = "ready"; detail = ""; changed() }
       const w = waiting.shift(); if (!w) return
-      let r; try { r = JSON.parse(l) } catch { return w.no(new Oops("Réponse illisible du moteur", 502)) }
+      let r; try { r = JSON.parse(l) } catch { return w.no(new Oops("Unreadable answer from the engine", 502)) }
       r.ok ? w.ok(r.value) : w.no(new Oops(r.error, /^Conflict/.test(r.error) ? 409 : 400))
     })
     send({ op: "refresh" }).catch(() => {})
@@ -42,10 +42,10 @@ export function notes(dir, app, changed) {
     start: () => { if (!child) start(); return { state, detail, dir } },
     stop: () => { const c = child; child = null; c?.kill() },
     async call(body) {
-      if (!Object.hasOwn(fields, body.op)) throw new Oops("Opération inconnue")
+      if (!Object.hasOwn(fields, body.op)) throw new Oops("Unknown operation")
       if (!child) start()
-      if (state === "absent") throw new Oops("Le moteur de notes n'est pas installé, et Thorn non plus. Installe Thorn : npm i -g @anomaly/thorn", 424)
-      if (state === "starting") throw new Oops("Le moteur de notes se prépare" + (detail ? ` : ${detail}` : ""), 425)
+      if (state === "absent") throw new Oops("The notes engine is not installed, and neither is Thorn. Install Thorn: npm i -g @anomaly/thorn", 424)
+      if (state === "starting") throw new Oops("The notes engine is getting ready" + (detail ? `: ${detail}` : ""), 425)
       const m = { op: body.op }
       for (const f of fields[body.op]) if (body[f] !== undefined) m[f] = f === "limit" ? Math.min(500, Math.max(1, body[f] | 0)) : String(body[f])
       if (m.op === "search") m.details = true

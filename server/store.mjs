@@ -24,7 +24,7 @@ export function store({ root, start, changed = () => {}, fetch = globalThis.fetc
   // The folder's real location must be the expected one: a link must not lead the Store elsewhere.
   function real(dir, make) {
     if (make) fs.mkdirSync(dir, { recursive: true, mode: 0o700 })
-    if (fs.realpathSync(dir) !== dir) throw new Oops("Le dossier du Store est un lien vers ailleurs. Rien n'a été touché.", 403)
+    if (fs.realpathSync(dir) !== dir) throw new Oops("The Store's folder is a link to somewhere else. Nothing was touched.", 403)
     return dir
   }
   async function load() {
@@ -50,13 +50,13 @@ export function store({ root, start, changed = () => {}, fetch = globalThis.fetc
     async plan({ id }) {
       id = String(id)
       let pkg = seen.get(id) ?? known(id)
-      if (!pkg) throw new Oops("Ce paquet n'est plus dans la liste. Recharge le Store.", 404)
+      if (!pkg) throw new Oops("This package is no longer in the list. Reload the Store.", 404)
       if (!pkg.read) pkg = remember(await clear(detail(fetch, pkg)))
-      if (!pkg.runnable) throw new Oops(pkg.why || "Ce paquet ne s'installe pas comme une app.")
+      if (!pkg.runnable) throw new Oops(pkg.why || "This package can't be installed as an app.")
       // Checked again here, whatever the reader above let through.
-      if (!SHA.test(pkg.commit) || parse(pkg.url).id !== pkg.id || !/^[A-Za-z_][\w.-]*$/.test(pkg.entry)) throw new Oops("Ce paquet n'a pas de version précise à installer.")
+      if (!SHA.test(pkg.commit) || parse(pkg.url).id !== pkg.id || !/^[A-Za-z_][\w.-]*$/.test(pkg.entry)) throw new Oops("This package has no exact version to install.")
       const app = appId(pkg), dir = path.join(base, ...pkg.repo.toLowerCase().split("/")), rel = path.relative(root, dir), git = { GIT_TERMINAL_PROMPT: "0" }
-      if (!APP.test(app)) throw new Oops("Nom de paquet refusé")
+      if (!APP.test(app)) throw new Oops("Package name refused")
       const steps = [
         { argv: ["git", "init", "--quiet", rel] },
         { env: git, argv: ["git", "-C", rel, "fetch", "--depth", "1", `https://github.com/${pkg.repo}.git`, pkg.commit] },
@@ -65,12 +65,12 @@ export function store({ root, start, changed = () => {}, fetch = globalThis.fetc
         { cwd: path.join(rel, pkg.path), env: { BLOOD_TOOLCHAIN_AUTO: "0" }, argv: ["blood", "build", pkg.entry, "-o", path.join(bins, app)] },
       ]
       const missing = ["git", "blood"].filter(b => !find(b)), notes = [], chains = path.join(home, ".blood/toolchains")
-      if (missing.length) notes.push(`Il manque ${missing.join(" et ")} sur cette machine. Installe ${missing.length > 1 ? "les" : "-le"} avant de continuer.`.replace("Installe -le", "Installe-le"))
+      if (missing.length) notes.push(`${missing.join(" and ")} ${missing.length > 1 ? "are" : "is"} missing on this machine. Install ${missing.length > 1 ? "them" : "it"} before you continue.`)
       const wrong = !missing.length && pkg.toolchain && fs.existsSync(chains) && !fs.existsSync(path.join(chains, "v" + pkg.toolchain))
-      if (wrong) notes.push(`Ce paquet demande Blood ${pkg.toolchain}, qui n'est pas installé. Lance d'abord : blood toolchain install ${pkg.toolchain}`)
-      if (pkg.csources) notes.push(`Compile aussi ${pkg.csources} fichier${pkg.csources > 1 ? "s" : ""} C.`)
-      if (pkg.flags) notes.push(`Options passées au compilateur C : ${pkg.flags.join(" ")}`)
-      if (pkg.deps?.length) notes.push(`blood télécharge aussi ses dépendances : ${pkg.deps.join(", ")}.${pkg.unlocked ? " Leurs versions ne sont pas figées (pas de package.lock)." : ""}`)
+      if (wrong) notes.push(`This package needs Blood ${pkg.toolchain}, which is not installed. First run: blood toolchain install ${pkg.toolchain}`)
+      if (pkg.csources) notes.push(`Also compiles ${pkg.csources} C file${pkg.csources > 1 ? "s" : ""}.`)
+      if (pkg.flags) notes.push(`Options passed to the C compiler: ${pkg.flags.join(" ")}`)
+      if (pkg.deps?.length) notes.push(`blood also downloads its dependencies: ${pkg.deps.join(", ")}.${pkg.unlocked ? " Their versions are not pinned (no package.lock)." : ""}`)
       const plan = crypto.randomBytes(18).toString("base64url")
       plans.set(plan, { app, dir, steps, pkg, at: Date.now(), ready: !missing.length && !wrong })
       if (plans.size > 50) plans.delete(plans.keys().next().value)
@@ -78,10 +78,10 @@ export function store({ root, start, changed = () => {}, fetch = globalThis.fetc
     },
     install({ plan }) {
       const p = plans.get(String(plan)); plans.delete(String(plan))
-      if (!p || Date.now() - p.at > 900e3) throw new Oops("Cette confirmation a expiré ou a déjà servi. Recommence depuis la fiche.", 409)
-      if (!p.ready) throw new Oops("Il manque un outil pour installer ce paquet.", 424)
+      if (!p || Date.now() - p.at > 900e3) throw new Oops("This confirmation has expired or was already used. Start again from the package page.", 409)
+      if (!p.ready) throw new Oops("A tool needed to install this package is missing.", 424)
       const { app, dir, pkg } = p, bin = path.join(bins, app)
-      if (busy.has(dir)) throw new Oops("Ce dépôt est déjà en cours d'installation.", 409)
+      if (busy.has(dir)) throw new Oops("This repository is already being installed.", 409)
       real(base, true); real(bins, true); real(apps, true); real(path.dirname(dir), true); real(dir, true)
       busy.add(dir)
       const done = ok => {
@@ -92,18 +92,18 @@ export function store({ root, start, changed = () => {}, fetch = globalThis.fetc
         }
         changed()
       }
-      try { start({ title: `Installation de ${pkg.name}`, command: process.execPath, args: [import.meta.filename, JSON.stringify(p.steps)], done }) } catch (e) { busy.delete(dir); throw e }
+      try { start({ title: `Installing ${pkg.name}`, command: process.execPath, args: [import.meta.filename, JSON.stringify(p.steps)], done }) } catch (e) { busy.delete(dir); throw e }
       return { app }
     },
     remove({ app }) {
       app = String(app)
-      if (!APP.test(app) || !installed().has(app)) throw new Oops("Cette app ne vient pas du Store.", 404)
+      if (!APP.test(app) || !installed().has(app)) throw new Oops("This app does not come from the Store.", 404)
       real(apps); const file = path.join(apps, app + ".json")
-      if (!fs.lstatSync(file).isFile()) throw new Oops("Fichier inattendu", 403)
+      if (!fs.lstatSync(file).isFile()) throw new Oops("Unexpected file", 403)
       // `read` only accepts a record that agrees with the app's name.
       const s = read(app), dir = s && path.join(base, ...s.repo.toLowerCase().split("/"))
-      if (dir && busy.has(dir)) throw new Oops("Ce dépôt est en cours d'installation.", 409)
-      if (dir && path.dirname(path.dirname(dir)) !== base) throw new Oops("Chemin refusé", 403)
+      if (dir && busy.has(dir)) throw new Oops("This repository is being installed.", 409)
+      if (dir && path.dirname(path.dirname(dir)) !== base) throw new Oops("Path refused", 403)
       if (fs.existsSync(bins)) { real(bins); fs.rmSync(path.join(bins, app), { force: true }) }
       fs.rmSync(file)
       const shared = s && [...installed().keys()].some(a => read(a)?.repo.toLowerCase() === s.repo.toLowerCase())
@@ -124,10 +124,10 @@ if (process.argv[1] === import.meta.filename) {
     console.log(`\x1b[1m$ ${show(s)}\x1b[0m`)
     const cwd = fs.realpathSync(path.join(root, s.cwd ?? ""))
     // A link inside the repository must not make blood build another folder.
-    if (cwd !== path.join(root, s.cwd ?? "")) { console.error("Ce dossier est un lien vers ailleurs. J'arrête."); process.exit(1) }
+    if (cwd !== path.join(root, s.cwd ?? "")) { console.error("This folder is a link to somewhere else. Stopping."); process.exit(1) }
     const r = spawnSync(s.argv[0], s.argv.slice(1), { cwd, env: { ...process.env, ...s.env }, stdio: "inherit" })
-    if (r.status !== 0) { console.error(`\nÉchec${r.error ? " : " + r.error.message : ""}. L'app n'est pas installée.`); process.exit(1) }
+    if (r.status !== 0) { console.error(`\nFailed${r.error ? ": " + r.error.message : ""}. The app is not installed.`); process.exit(1) }
     console.log("")
   }
-  console.log("Installé. L'app est dans le menu.")
+  console.log("Installed. The app is in the menu.")
 }

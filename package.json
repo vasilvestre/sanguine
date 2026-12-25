@@ -1,9 +1,11 @@
 {
   "name": "sanguine",
   "version": "0.1.0",
-  "description": "Un bureau dans le navigateur, partagé entre toi, Claude et OpenCode",
+  "description": "A desktop in the browser, shared between you, Claude and OpenCode",
   "scripts": {
     "start": "node --no-warnings server/main.mjs",
+    "demo": "node scripts/build-demo.mjs",
+    "site": "npm run demo && rm -rf site/dist && mkdir site/dist && cp -r site/index.html site/sanguine.mp4 site/shots public/icon.svg site/dist/ && cp -r demo/dist site/dist/demo",
     "test": "node --no-warnings --test test/*.mjs"
   },
   "license": "MIT",

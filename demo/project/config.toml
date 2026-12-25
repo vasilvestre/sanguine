@@ -1,0 +1,17 @@
+[workshop]
+name = "Atelier Garance"
+city = "Nantes"
+email = "contact@example.org"
+currency = "EUR"
+vat = 20.0
+
+[stock]
+default_alert_level = 10
+restock_days = 7
+
+[log]
+level = "info"
+file = "logs/server.log"
+
+[database]
+path = "data/workshop.db"
