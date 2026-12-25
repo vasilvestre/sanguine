@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work OS</title>
+<!-- Work OS from github.com/vasilvestre/bloodwork at 7b29cbd (MIT), web build, without its site header. Host files come from Blood's ui.web (MIT). -->
+<style>
+  :root { color-scheme: dark }
+  * { box-sizing: border-box }
+  html, body { height: 100%; margin: 0; overflow: hidden; background: #1b1b1d; color: #efeff1; font: 15px/1.5 system-ui, sans-serif }
+  #surface { position: relative; width: 100%; height: 100vh; overflow: hidden; user-select: none; touch-action: pan-y; cursor: pointer }
+  canvas, #access, #access-overlay, :is(#access, #access-overlay) button { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+  :is(#access, #access-overlay) button { background: none; border: 0; padding: 0; border-radius: 6px; color: white }
+  :is(#access, #access-overlay) input { position: absolute; top: 0; left: 0; pointer-events: auto; user-select: text; background: transparent; border: 0; padding: 0 10px; font: 13px system-ui; color: #efeff1; border-radius: 6px; min-width: 0; outline: none }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: -3px }
+  #error { position: absolute; inset: auto 0 0; margin: 0; padding: 10px; background: #5f131e; overflow-wrap: anywhere }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+</style>
+<div id="surface" role="group" aria-label="Work OS">
+  <canvas id="back" aria-hidden="true"></canvas>
+  <canvas id="labels" aria-hidden="true"></canvas>
+  <div id="access"></div>
+</div>
+<p id="error" role="alert" hidden></p>
+<span id="status" role="status">Opening Work OS</span>
+<script type="module" src="./host.js"></script>
+</html>

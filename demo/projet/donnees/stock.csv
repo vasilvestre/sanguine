@@ -1,0 +1,31 @@
+reference,article,categorie,quantite,seuil_alerte,prix_unitaire
+CAR-A5-P,Carnet A5 pointillé,carnets,120,10,12.50
+CAR-A6-L,Carnet A6 ligné,carnets,61,12,8.90
+CAR-A4-C,Carnet A4 croquis,carnets,2,6,18.00
+CAR-POC,Carnet de poche,carnets,106,15,6.50
+CAR-TOI,Carnet relié toile,carnets,0,5,24.00
+CAR-BIS,Carnet bristol A6,carnets,20,15,5.50
+CAR-AGD,Carnet agenda A5,carnets,7,8,16.50
+CAR-PER,Carnet perforé A5,carnets,107,10,9.80
+CRY-HB,Crayon graphite HB,crayons,35,40,1.20
+CRY-2B,Crayon graphite 2B,crayons,111,40,1.30
+CRY-H,Crayon graphite H,crayons,75,40,1.20
+CRY-ROU,Crayon de couleur rouge,crayons,22,30,1.80
+CRY-BLE,Crayon de couleur bleu,crayons,94,30,1.80
+CRY-VER,Crayon de couleur vert,crayons,101,30,1.80
+CRY-JAU,Crayon de couleur jaune,crayons,89,30,1.80
+CRY-NOI,Crayon de couleur noir,crayons,74,30,1.80
+CRY-POR,Porte-mine fin,crayons,7,15,4.50
+CRY-MIN,Recharge porte-mine fin,crayons,36,25,2.20
+CRY-AQU,Crayon aquarellable,crayons,55,20,2.60
+CRY-GRA,Crayon gras,crayons,62,20,2.40
+ACC-GOM,Gomme blanche,accessoires,72,30,1.10
+ACC-TAI,Taille-crayon métal,accessoires,44,20,2.40
+ACC-RUL,Règle 15 cm bois,accessoires,91,20,1.50
+ACC-PRO,Protège-carnet A5,accessoires,31,15,1.90
+ACC-MAR,Marque-page carton,accessoires,67,50,0.60
+ACC-ELA,Élastique de fermeture,accessoires,95,40,0.70
+ACC-SAC,Pochette en toile,accessoires,5,10,7.50
+ACC-ETI,Étiquettes repositionnables,accessoires,52,25,1.30
+ACC-COL,Colle bâton,accessoires,32,20,1.60
+ACC-CRA,Craie blanche,accessoires,55,30,0.80

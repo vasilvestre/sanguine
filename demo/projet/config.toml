@@ -1,0 +1,17 @@
+[atelier]
+nom = "Atelier Garance"
+ville = "Nantes"
+courriel = "contact@example.org"
+devise = "EUR"
+tva = 20.0
+
+[stock]
+seuil_alerte_defaut = 10
+delai_reappro_jours = 7
+
+[journal]
+niveau = "info"
+fichier = "journaux/serveur.log"
+
+[base]
+chemin = "donnees/atelier.db"

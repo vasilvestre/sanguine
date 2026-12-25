@@ -1,0 +1,498 @@
+[
+  {
+    "id": "CMD-2026-001",
+    "date": "2026-01-06",
+    "client": "Librairie du Cerf-Volant",
+    "ville": "Nantes",
+    "articles": [
+      { "article": "Taille-crayon métal", "quantite": 12, "prix_unitaire": 2.40 }
+    ],
+    "total": 28.80,
+    "statut": "payée"
+  },
+  {
+    "id": "CMD-2026-002",
+    "date": "2026-01-16",
+    "client": "École des Petits Ponts",
+    "ville": "Rennes",
+    "articles": [
+      { "article": "Crayon graphite 2B", "quantite": 8, "prix_unitaire": 1.30 }
+    ],
+    "total": 10.40,
+    "statut": "expédiée"
+  },
+  {
+    "id": "CMD-2026-003",
+    "date": "2026-01-20",
+    "client": "Café Lune Rousse",
+    "ville": "Lyon",
+    "articles": [
+      { "article": "Élastique de fermeture", "quantite": 6, "prix_unitaire": 0.70 },
+      { "article": "Crayon de couleur vert", "quantite": 29, "prix_unitaire": 1.80 }
+    ],
+    "total": 56.40,
+    "statut": "payée"
+  },
+  {
+    "id": "CMD-2026-004",
+    "date": "2026-01-23",
+    "client": "Association Encre et Papier",
+    "ville": "Bordeaux",
+    "articles": [
+      { "article": "Élastique de fermeture", "quantite": 11, "prix_unitaire": 0.70 },
+      { "article": "Carnet relié toile", "quantite": 6, "prix_unitaire": 24.00 },
+      { "article": "Règle 15 cm bois", "quantite": 13, "prix_unitaire": 1.50 }
+    ],
+    "total": 171.20,
+    "statut": "en préparation"
+  },
+  {
+    "id": "CMD-2026-005",
+    "date": "2026-01-31",
+    "client": "Boutique Le Grain de Sel",
+    "ville": "Lille",
+    "articles": [
+      { "article": "Crayon graphite HB", "quantite": 22, "prix_unitaire": 1.20 },
+      { "article": "Crayon de couleur noir", "quantite": 15, "prix_unitaire": 1.80 }
+    ],
+    "total": 53.40,
+    "statut": "payée"
+  },
+  {
+    "id": "CMD-2026-006",
+    "date": "2026-02-04",
+    "client": "Médiathèque des Quatre Vents",
+    "ville": "Tours",
+    "articles": [
+      { "article": "Crayon aquarellable", "quantite": 29, "prix_unitaire": 2.60 },
+      { "article": "Gomme blanche", "quantite": 7, "prix_unitaire": 1.10 },
+      { "article": "Taille-crayon métal", "quantite": 19, "prix_unitaire": 2.40 }
+    ],
+    "total": 128.70,
+    "statut": "expédiée"
+  },
+  {
+    "id": "CMD-2026-007",
+    "date": "2026-02-11",
+    "client": "Atelier Bric-à-Brac",
+    "ville": "Grenoble",
+    "articles": [
+      { "article": "Protège-carnet A5", "quantite": 15, "prix_unitaire": 1.90 }
+    ],
+    "total": 28.50,
+    "statut": "en attente"
+  },
+  {
+    "id": "CMD-2026-008",
+    "date": "2026-02-15",
+    "client": "Collège des Tilleuls",
+    "ville": "Dijon",
+    "articles": [
+      { "article": "Crayon de couleur vert", "quantite": 7, "prix_unitaire": 1.80 },
+      { "article": "Craie blanche", "quantite": 10, "prix_unitaire": 0.80 },
+      { "article": "Carnet bristol A6", "quantite": 8, "prix_unitaire": 5.50 }
+    ],
+    "total": 64.60,
+    "statut": "payée"
+  },
+  {
+    "id": "CMD-2026-009",
+    "date": "2026-02-19",
+    "client": "Épicerie La Belle Plume",
+    "ville": "Angers",
+    "articles": [
+      { "article": "Crayon graphite H", "quantite": 24, "prix_unitaire": 1.20 }
+    ],
+    "total": 28.80,
+    "statut": "expédiée"
+  },
+  {
+    "id": "CMD-2026-010",
+    "date": "2026-03-01",
+    "client": "Club d'écriture Les Marges",
+    "ville": "Toulouse",
+    "articles": [
+      { "article": "Gomme blanche", "quantite": 11, "prix_unitaire": 1.10 },
+      { "article": "Craie blanche", "quantite": 3, "prix_unitaire": 0.80 },
+      { "article": "Colle bâton", "quantite": 19, "prix_unitaire": 1.60 },
+      { "article": "Crayon de couleur vert", "quantite": 7, "prix_unitaire": 1.80 }
+    ],
+    "total": 57.50,
+    "statut": "en attente"
+  },
+  {
+    "id": "CMD-2026-011",
+    "date": "2026-03-10",
+    "client": "Papeterie du Haut-Bourg",
+    "ville": "Poitiers",
+    "articles": [
+      { "article": "Carnet A5 pointillé", "quantite": 1, "prix_unitaire": 12.50 }
+    ],
+    "total": 12.50,
+    "statut": "payée"
+  },
+  {
+    "id": "CMD-2026-012",
+    "date": "2026-03-18",
+    "client": "Maison de quartier Bel-Air",
+    "ville": "Brest",
+    "articles": [
+      { "article": "Règle 15 cm bois", "quantite": 19, "prix_unitaire": 1.50 },
+      { "article": "Crayon graphite H", "quantite": 18, "prix_unitaire": 1.20 },
+      { "article": "Taille-crayon métal", "quantite": 12, "prix_unitaire": 2.40 },
+      { "article": "Crayon graphite 2B", "quantite": 17, "prix_unitaire": 1.30 }
+    ],
+    "total": 101.00,
+    "statut": "annulée"
+  },
+  {
+    "id": "CMD-2026-013",
+    "date": "2026-03-25",
+    "client": "Librairie du Cerf-Volant",
+    "ville": "Nantes",
+    "articles": [
+      { "article": "Crayon de couleur jaune", "quantite": 28, "prix_unitaire": 1.80 },
+      { "article": "Élastique de fermeture", "quantite": 8, "prix_unitaire": 0.70 },
+      { "article": "Recharge porte-mine fin", "quantite": 15, "prix_unitaire": 2.20 },
+      { "article": "Étiquettes repositionnables", "quantite": 14, "prix_unitaire": 1.30 }
+    ],
+    "total": 107.20,
+    "statut": "payée"
+  },
+  {
+    "id": "CMD-2026-014",
+    "date": "2026-04-02",
+    "client": "École des Petits Ponts",
+    "ville": "Rennes",
+    "articles": [
+      { "article": "Carnet perforé A5", "quantite": 5, "prix_unitaire": 9.80 },
+      { "article": "Crayon de couleur rouge", "quantite": 22, "prix_unitaire": 1.80 }
+    ],
+    "total": 88.60,
+    "statut": "expédiée"
+  },
+  {
+    "id": "CMD-2026-015",
+    "date": "2026-04-07",
+    "client": "Café Lune Rousse",
+    "ville": "Lyon",
+    "articles": [
+      { "article": "Carnet de poche", "quantite": 6, "prix_unitaire": 6.50 },
+      { "article": "Carnet relié toile", "quantite": 8, "prix_unitaire": 24.00 }
+    ],
+    "total": 231.00,
+    "statut": "en préparation"
+  },
+  {
+    "id": "CMD-2026-016",
+    "date": "2026-04-17",
+    "client": "Association Encre et Papier",
+    "ville": "Bordeaux",
+    "articles": [
+      { "article": "Protège-carnet A5", "quantite": 10, "prix_unitaire": 1.90 },
+      { "article": "Carnet A6 ligné", "quantite": 1, "prix_unitaire": 8.90 },
+      { "article": "Crayon gras", "quantite": 4, "prix_unitaire": 2.40 },
+      { "article": "Gomme blanche", "quantite": 9, "prix_unitaire": 1.10 }
+    ],
+    "total": 47.40,
+    "statut": "payée"
+  },
+  {
+    "id": "CMD-2026-017",
+    "date": "2026-04-21",
+    "client": "Boutique Le Grain de Sel",
+    "ville": "Lille",
+    "articles": [
+      { "article": "Carnet bristol A6", "quantite": 4, "prix_unitaire": 5.50 }
+    ],
+    "total": 22.00,
+    "statut": "expédiée"
+  },
+  {
+    "id": "CMD-2026-018",
+    "date": "2026-04-26",
+    "client": "Médiathèque des Quatre Vents",
+    "ville": "Tours",
+    "articles": [
+      { "article": "Carnet perforé A5", "quantite": 1, "prix_unitaire": 9.80 }
+    ],
+    "total": 9.80,
+    "statut": "en attente"
+  },
+  {
+    "id": "CMD-2026-019",
+    "date": "2026-05-03",
+    "client": "Atelier Bric-à-Brac",
+    "ville": "Grenoble",
+    "articles": [
+      { "article": "Crayon graphite HB", "quantite": 25, "prix_unitaire": 1.20 },
+      { "article": "Élastique de fermeture", "quantite": 14, "prix_unitaire": 0.70 }
+    ],
+    "total": 39.80,
+    "statut": "payée"
+  },
+  {
+    "id": "CMD-2026-020",
+    "date": "2026-05-07",
+    "client": "Collège des Tilleuls",
+    "ville": "Dijon",
+    "articles": [
+      { "article": "Taille-crayon métal", "quantite": 8, "prix_unitaire": 2.40 },
+      { "article": "Carnet perforé A5", "quantite": 3, "prix_unitaire": 9.80 },
+      { "article": "Crayon graphite H", "quantite": 8, "prix_unitaire": 1.20 }
+    ],
+    "total": 58.20,
+    "statut": "expédiée"
+  },
+  {
+    "id": "CMD-2026-021",
+    "date": "2026-05-12",
+    "client": "Épicerie La Belle Plume",
+    "ville": "Angers",
+    "articles": [
+      { "article": "Crayon graphite 2B", "quantite": 11, "prix_unitaire": 1.30 }
+    ],
+    "total": 14.30,
+    "statut": "payée"
+  },
+  {
+    "id": "CMD-2026-022",
+    "date": "2026-05-15",
+    "client": "Club d'écriture Les Marges",
+    "ville": "Toulouse",
+    "articles": [
+      { "article": "Porte-mine fin", "quantite": 14, "prix_unitaire": 4.50 }
+    ],
+    "total": 63.00,
+    "statut": "en préparation"
+  },
+  {
+    "id": "CMD-2026-023",
+    "date": "2026-05-19",
+    "client": "Papeterie du Haut-Bourg",
+    "ville": "Poitiers",
+    "articles": [
+      { "article": "Crayon aquarellable", "quantite": 24, "prix_unitaire": 2.60 },
+      { "article": "Élastique de fermeture", "quantite": 3, "prix_unitaire": 0.70 },
+      { "article": "Crayon graphite HB", "quantite": 17, "prix_unitaire": 1.20 },
+      { "article": "Règle 15 cm bois", "quantite": 16, "prix_unitaire": 1.50 }
+    ],
+    "total": 108.90,
+    "statut": "expédiée"
+  },
+  {
+    "id": "CMD-2026-024",
+    "date": "2026-05-29",
+    "client": "Maison de quartier Bel-Air",
+    "ville": "Brest",
+    "articles": [
+      { "article": "Carnet A4 croquis", "quantite": 5, "prix_unitaire": 18.00 },
+      { "article": "Crayon de couleur bleu", "quantite": 9, "prix_unitaire": 1.80 }
+    ],
+    "total": 106.20,
+    "statut": "payée"
+  },
+  {
+    "id": "CMD-2026-025",
+    "date": "2026-06-03",
+    "client": "Librairie du Cerf-Volant",
+    "ville": "Nantes",
+    "articles": [
+      { "article": "Crayon de couleur vert", "quantite": 29, "prix_unitaire": 1.80 },
+      { "article": "Élastique de fermeture", "quantite": 2, "prix_unitaire": 0.70 }
+    ],
+    "total": 53.60,
+    "statut": "en attente"
+  },
+  {
+    "id": "CMD-2026-026",
+    "date": "2026-06-11",
+    "client": "École des Petits Ponts",
+    "ville": "Rennes",
+    "articles": [
+      { "article": "Taille-crayon métal", "quantite": 7, "prix_unitaire": 2.40 },
+      { "article": "Crayon aquarellable", "quantite": 24, "prix_unitaire": 2.60 }
+    ],
+    "total": 79.20,
+    "statut": "payée"
+  },
+  {
+    "id": "CMD-2026-027",
+    "date": "2026-06-21",
+    "client": "Café Lune Rousse",
+    "ville": "Lyon",
+    "articles": [
+      { "article": "Craie blanche", "quantite": 2, "prix_unitaire": 0.80 }
+    ],
+    "total": 1.60,
+    "statut": "expédiée"
+  },
+  {
+    "id": "CMD-2026-028",
+    "date": "2026-06-29",
+    "client": "Association Encre et Papier",
+    "ville": "Bordeaux",
+    "articles": [
+      { "article": "Carnet A5 pointillé", "quantite": 2, "prix_unitaire": 12.50 },
+      { "article": "Carnet agenda A5", "quantite": 8, "prix_unitaire": 16.50 }
+    ],
+    "total": 157.00,
+    "statut": "payée"
+  },
+  {
+    "id": "CMD-2026-029",
+    "date": "2026-07-08",
+    "client": "Boutique Le Grain de Sel",
+    "ville": "Lille",
+    "articles": [
+      { "article": "Crayon de couleur rouge", "quantite": 24, "prix_unitaire": 1.80 }
+    ],
+    "total": 43.20,
+    "statut": "en attente"
+  },
+  {
+    "id": "CMD-2026-030",
+    "date": "2026-07-14",
+    "client": "Médiathèque des Quatre Vents",
+    "ville": "Tours",
+    "articles": [
+      { "article": "Carnet agenda A5", "quantite": 3, "prix_unitaire": 16.50 },
+      { "article": "Élastique de fermeture", "quantite": 11, "prix_unitaire": 0.70 },
+      { "article": "Crayon graphite HB", "quantite": 4, "prix_unitaire": 1.20 },
+      { "article": "Carnet relié toile", "quantite": 3, "prix_unitaire": 24.00 }
+    ],
+    "total": 134.00,
+    "statut": "expédiée"
+  },
+  {
+    "id": "CMD-2026-031",
+    "date": "2026-07-20",
+    "client": "Atelier Bric-à-Brac",
+    "ville": "Grenoble",
+    "articles": [
+      { "article": "Carnet A4 croquis", "quantite": 4, "prix_unitaire": 18.00 },
+      { "article": "Crayon de couleur bleu", "quantite": 8, "prix_unitaire": 1.80 },
+      { "article": "Taille-crayon métal", "quantite": 17, "prix_unitaire": 2.40 }
+    ],
+    "total": 127.20,
+    "statut": "payée"
+  },
+  {
+    "id": "CMD-2026-032",
+    "date": "2026-07-28",
+    "client": "Collège des Tilleuls",
+    "ville": "Dijon",
+    "articles": [
+      { "article": "Taille-crayon métal", "quantite": 16, "prix_unitaire": 2.40 },
+      { "article": "Carnet perforé A5", "quantite": 7, "prix_unitaire": 9.80 }
+    ],
+    "total": 107.00,
+    "statut": "en préparation"
+  },
+  {
+    "id": "CMD-2026-033",
+    "date": "2026-08-07",
+    "client": "Épicerie La Belle Plume",
+    "ville": "Angers",
+    "articles": [
+      { "article": "Carnet relié toile", "quantite": 1, "prix_unitaire": 24.00 },
+      { "article": "Marque-page carton", "quantite": 11, "prix_unitaire": 0.60 },
+      { "article": "Règle 15 cm bois", "quantite": 5, "prix_unitaire": 1.50 }
+    ],
+    "total": 38.10,
+    "statut": "payée"
+  },
+  {
+    "id": "CMD-2026-034",
+    "date": "2026-08-11",
+    "client": "Club d'écriture Les Marges",
+    "ville": "Toulouse",
+    "articles": [
+      { "article": "Crayon de couleur bleu", "quantite": 9, "prix_unitaire": 1.80 },
+      { "article": "Crayon de couleur rouge", "quantite": 12, "prix_unitaire": 1.80 },
+      { "article": "Protège-carnet A5", "quantite": 16, "prix_unitaire": 1.90 },
+      { "article": "Étiquettes repositionnables", "quantite": 7, "prix_unitaire": 1.30 }
+    ],
+    "total": 77.30,
+    "statut": "expédiée"
+  },
+  {
+    "id": "CMD-2026-035",
+    "date": "2026-08-19",
+    "client": "Papeterie du Haut-Bourg",
+    "ville": "Poitiers",
+    "articles": [
+      { "article": "Colle bâton", "quantite": 18, "prix_unitaire": 1.60 },
+      { "article": "Craie blanche", "quantite": 3, "prix_unitaire": 0.80 },
+      { "article": "Crayon aquarellable", "quantite": 15, "prix_unitaire": 2.60 },
+      { "article": "Crayon graphite 2B", "quantite": 4, "prix_unitaire": 1.30 }
+    ],
+    "total": 75.40,
+    "statut": "en attente"
+  },
+  {
+    "id": "CMD-2026-036",
+    "date": "2026-08-29",
+    "client": "Maison de quartier Bel-Air",
+    "ville": "Brest",
+    "articles": [
+      { "article": "Crayon de couleur noir", "quantite": 25, "prix_unitaire": 1.80 },
+      { "article": "Gomme blanche", "quantite": 18, "prix_unitaire": 1.10 },
+      { "article": "Carnet perforé A5", "quantite": 1, "prix_unitaire": 9.80 },
+      { "article": "Craie blanche", "quantite": 20, "prix_unitaire": 0.80 }
+    ],
+    "total": 90.60,
+    "statut": "payée"
+  },
+  {
+    "id": "CMD-2026-037",
+    "date": "2026-09-03",
+    "client": "Librairie du Cerf-Volant",
+    "ville": "Nantes",
+    "articles": [
+      { "article": "Marque-page carton", "quantite": 2, "prix_unitaire": 0.60 },
+      { "article": "Crayon de couleur noir", "quantite": 17, "prix_unitaire": 1.80 },
+      { "article": "Pochette en toile", "quantite": 5, "prix_unitaire": 7.50 }
+    ],
+    "total": 69.30,
+    "statut": "expédiée"
+  },
+  {
+    "id": "CMD-2026-038",
+    "date": "2026-09-07",
+    "client": "École des Petits Ponts",
+    "ville": "Rennes",
+    "articles": [
+      { "article": "Crayon de couleur rouge", "quantite": 17, "prix_unitaire": 1.80 },
+      { "article": "Carnet A5 pointillé", "quantite": 6, "prix_unitaire": 12.50 }
+    ],
+    "total": 105.60,
+    "statut": "payée"
+  },
+  {
+    "id": "CMD-2026-039",
+    "date": "2026-09-12",
+    "client": "Café Lune Rousse",
+    "ville": "Lyon",
+    "articles": [
+      { "article": "Recharge porte-mine fin", "quantite": 17, "prix_unitaire": 2.20 },
+      { "article": "Marque-page carton", "quantite": 4, "prix_unitaire": 0.60 }
+    ],
+    "total": 39.80,
+    "statut": "annulée"
+  },
+  {
+    "id": "CMD-2026-040",
+    "date": "2026-09-17",
+    "client": "Association Encre et Papier",
+    "ville": "Bordeaux",
+    "articles": [
+      { "article": "Étiquettes repositionnables", "quantite": 4, "prix_unitaire": 1.30 },
+      { "article": "Crayon de couleur noir", "quantite": 23, "prix_unitaire": 1.80 },
+      { "article": "Recharge porte-mine fin", "quantite": 29, "prix_unitaire": 2.20 },
+      { "article": "Carnet bristol A6", "quantite": 1, "prix_unitaire": 5.50 }
+    ],
+    "total": 115.90,
+    "statut": "payée"
+  }
+]
