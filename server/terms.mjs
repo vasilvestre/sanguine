@@ -74,6 +74,14 @@ export function terminals(root, emit) {
       while (Date.now() < end && !(Date.now() - t.last > 300 && idle(t))) await sleep(100)
       return { terminal: t.id, running: !idle(t), output: await text(t, 80) }
     },
-    kill(id) { const t = all.get(id); if (t) { all.delete(id); if (!t.done) t.proc.kill(); t.screen.dispose() } },
+    kill(id) {
+      const t = all.get(id)
+      if (!t) return
+      all.delete(id); t.screen.dispose()
+      if (t.done) return
+      t.proc.kill()
+      // Some wrappers ignore the hang-up, and the closed terminal would live on unseen.
+      setTimeout(() => { if (!t.done) t.proc.kill("SIGKILL") }, 3000).unref()
+    },
   }
 }

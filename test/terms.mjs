@@ -18,3 +18,10 @@ test("the end of a command is seen even when the shell is wrapped", { skip: (pro
   assert.match(r.output, /\n42\n/); assert.equal(r.running, false); assert.ok(Date.now() - start < 6000)
   assert.equal((await all.run(term, "sleep 30", 1)).running, true)
 })
+
+test("closing a terminal ends a program that ignores the hang-up", { skip: process.platform === "win32" }, async () => {
+  const all = terminals(os.tmpdir(), () => {}), term = all.create({ by: "claude", command: "/bin/sh", args: ["-c", "trap '' HUP; echo ready; while :; do sleep 0.2; done"] })
+  const until = async (test, what) => { for (let i = 0; i < 100; i++) { if (test()) return; await new Promise(r => setTimeout(r, 100)) } assert.fail(what) }
+  let seen = ""; term.proc.onData(d => { seen += d }); await until(() => seen.includes("ready"), "never started")
+  all.kill(term.id); await until(() => term.done, "still running after being closed")
+})
