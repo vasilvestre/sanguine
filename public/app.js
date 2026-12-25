@@ -1,5 +1,9 @@
 import { Terminal } from "/vendor/xterm.mjs"
 import { FitAddon } from "/vendor/fit.mjs"
+import { storeApp } from "/store.js"
+
+// The browser-only demo sets this before the page starts: { api(method, route, data), socket(), raw(path) }.
+const local = globalThis.sanguineLocal
 
 const $ = s => document.querySelector(s)
 function el(tag, props = {}, ...kids) {
@@ -15,6 +19,7 @@ const badge = by => { const b = el("span", { className: "who" }, label(by)); b.s
 let toastTimer
 function toast(text) { const t = $("#toast"); t.textContent = text; t.classList.add("on"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("on"), 4500) }
 async function api(method, route, data) {
+  if (local) return local.api(method, route, data)
   const get = method === "GET"
   const r = await fetch("/api/" + route + (get && data ? "?" + new URLSearchParams(data) : ""), { method, headers: get ? {} : { "Content-Type": "application/json" }, body: get ? undefined : JSON.stringify(data) })
   const out = await r.json().catch(() => ({ error: "Réponse illisible" }))
@@ -28,7 +33,7 @@ let ws, state = { windows: [], apps: [], layouts: {}, ratios: {}, notes: { state
 const views = new Map(), terms = new Map(), onMessage = new Set()
 const send = m => { if (ws?.readyState === 1) ws.send(JSON.stringify(m)); else toast("Connexion perdue, je réessaie…") }
 function connect() {
-  ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws`)
+  ws = local ? local.socket() : new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws`)
   ws.onopen = () => { $("#bar").classList.remove("off"); for (const t of terms.values()) t.attach(); send({ type: "space", ws: here }) }
   ws.onclose = () => { $("#bar").classList.add("off"); $("#place").textContent = "Déconnecté"; setTimeout(connect, 1500) }
   ws.onmessage = ({ data }) => {
@@ -114,7 +119,7 @@ function build(w) {
   $("#desk").append(v.root); views.set(w.id, v)
   // Sized before the app starts, so terminals measure the right box.
   place(v, w, tiled() && w.ws === here ? tiles(mine()).get(w.id) : null)
-  ;(w.term ? termApp : { files: filesApp, editor: editorApp, sqlite: sqliteApp, journal: journalApp, notes: notesApp }[w.app])(body, v)
+  ;(w.term ? termApp : w.src ? frameApp : { files: filesApp, editor: editorApp, sqlite: sqliteApp, journal: journalApp, notes: notesApp, store: (b, v) => storeApp(b, v, { el, api, guard, toast, act }) }[w.app])(body, v)
 }
 function render() {
   $("#place").textContent = state.root
@@ -308,7 +313,7 @@ function editorApp(body, v) {
   const p = v.win.path
   v.sub.textContent = p || ""
   if (!p) return body.append(el("div", { className: "empty" }, "Ouvre un fichier depuis Fichiers."))
-  if (/\.(png|jpe?g|gif|webp|svg|avif)$/i.test(p)) return body.append(el("img", { className: "pic", alt: p, src: "/api/raw?" + new URLSearchParams({ path: p }) }))
+  if (/\.(png|jpe?g|gif|webp|svg|avif)$/i.test(p)) return body.append(el("img", { className: "pic", alt: p, src: local ? local.raw(p) : "/api/raw?" + new URLSearchParams({ path: p }) }))
   let mtime, base = ""
   const area = el("textarea", { className: "edit", spellcheck: false, ariaLabel: p, disabled: true }), note = el("span", { className: "grow" })
   const mark = () => { v.dirty = area.value !== base; save.disabled = !v.dirty; v.sub.textContent = p + (v.dirty ? " (modifié)" : "") }
@@ -326,6 +331,8 @@ function editorApp(body, v) {
   const t = setInterval(async () => { if (document.hidden || v.root.hidden || mtime === undefined) return; try { const f = await api("GET", "file", { path: p }); if (f.mtime === mtime) return; if (!v.dirty) { const s = area.scrollTop; mtime = f.mtime; area.value = f.text; base = area.value; area.scrollTop = s; mark() } else { note.textContent = "Modifié par ailleurs"; back.hidden = false } } catch {} }, 2500)
   v.stop.push(() => clearInterval(t))
 }
+
+function frameApp(body, v) { body.append(el("iframe", { className: "frame", src: v.win.src, title: v.win.title })); v.focus = () => body.firstChild.focus() }
 
 function sqliteApp(body, v) {
   const p = v.win.path

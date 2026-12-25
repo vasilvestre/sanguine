@@ -138,3 +138,4 @@ kbd { font: 12px Mono, monospace; border: 1px solid var(--edge); border-radius: 
 }
 @media (pointer: coarse) { .keys { display: flex; } }
 @media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
+.frame { flex: 1; min-height: 0; width: 100%; border: 0; }

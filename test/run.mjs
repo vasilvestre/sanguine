@@ -23,7 +23,7 @@ const live = () => new Promise((ok, no) => { const s = new WebSocket(`ws://127.0
 before(async () => {
   fs.writeFileSync(path.join(dir, "a.txt"), "un"); fs.symlinkSync("/etc", path.join(dir, "dehors"))
   const db = new DatabaseSync(path.join(dir, "x.db")); db.exec("create table t(a, b); insert into t values (1, 'x'), (9007199254740993, null)"); db.close()
-  srv = spawn(process.execPath, ["--no-warnings", path.join(here, "server/main.mjs"), dir], { env: { ...process.env, PORT: port, SHELL: "/bin/bash" }, stdio: "inherit" })
+  srv = spawn(process.execPath, ["--no-warnings", path.join(here, "server/main.mjs"), dir], { env: { ...process.env, PORT: port, SHELL: "/bin/bash", HOME: path.join(dir, "sans-home") }, stdio: "inherit" })
   info = await until(() => { try { return JSON.parse(fs.readFileSync(path.join(dir, ".sanguine/server.json"))) } catch {} })
   ws = await live(); claude = await mcp("claude"); opencode = await mcp("opencode"); await until(() => state)
 })
