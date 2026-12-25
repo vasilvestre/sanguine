@@ -8,6 +8,7 @@ import { WebSocketServer } from "ws"
 import { files, Oops } from "./files.mjs"
 import { terminals } from "./terms.mjs"
 import { loadApps, launch } from "./apps.mjs"
+import { store } from "./store.mjs"
 import { notes } from "./notes.mjs"
 
 const here = path.resolve(import.meta.dirname, "..")
@@ -18,6 +19,8 @@ const priv = path.join(root, ".sanguine")
 fs.mkdirSync(priv, { recursive: true, mode: 0o700 })
 fs.writeFileSync(path.join(priv, ".gitignore"), "*\n")
 const token = crypto.randomBytes(24).toString("base64url")
+// Agents read `token` from server.json. The link given to the user carries another one, so the Store can tell them apart.
+const session = crypto.randomBytes(24).toString("base64url")
 
 const same = (a = "", b) => { const x = Buffer.from(a), y = Buffer.from(b); return x.length === y.length && crypto.timingSafeEqual(x, y) }
 const fsx = files(root)
@@ -48,14 +51,14 @@ const space = v => Math.min(AGENTS, Math.max(1, v | 0))
 let current = 1
 const slots = { files: [.02, .03, .36, .6], terminal: [.4, .03, .58, .56], journal: [.02, .66, .36, .31], sqlite: [.4, .42, .58, .55], editor: [.3, .1, .5, .74] }
 const state = () => ({
-  root: path.basename(root), apps: loadApps(), ...prefs, notes: book.status(),
+  root: path.basename(root), apps: loadApps(priv), ...prefs, notes: book.status(),
   windows: windows.map(w => {
     const t = w.term && terms.all.get(w.term)
     return t ? { ...w, shared: t.shared, done: t.done } : w
   }),
 })
 function open(appId, by, params = {}, quiet = false) {
-  const app = loadApps().find(a => a.id === appId)
+  const app = loadApps(priv).find(a => a.id === appId)
   if (!app) throw new Oops(`Application inconnue : ${appId}`, 404)
   const again = windows.find(w => w.app === appId && (app.single || (params.path && w.path === params.path)))
   if (again) { if (by === "toi") again.ws = current; again.z = ++top; again.min = false; emit("state"); return again }
@@ -71,6 +74,14 @@ function open(appId, by, params = {}, quiet = false) {
   windows.push(win); emit("state")
   return win
 }
+// A window for one command the user has just confirmed, such as an installation.
+function start({ title, command, args, done }) {
+  if (windows.length >= 30) throw new Oops("Trop de fenêtres ouvertes")
+  const t = terms.create({ by: "toi", shared: false, title, command, args }), [x, y, w, h] = slots.terminal
+  t.proc.onExit(({ exitCode, signal }) => done(exitCode === 0 && !signal))
+  windows.push({ id: "w" + nextWin++, app: "installation", title, by: "toi", x, y, w, h, z: ++top, min: false, ws: current, term: t.id }); emit("state")
+}
+const shop = store({ root, start, changed: () => emit("state") })
 function close(id) {
   const i = windows.findIndex(w => w.id === id)
   if (i < 0) return
@@ -142,10 +153,15 @@ const api = {
   "POST trash": (q, b) => fsx.trash(b.path),
   "POST sql": (q, b) => sql(b.path, String(b.sql), b.limit),
   "GET journal": () => journal.slice(-200),
+  "GET store": () => shop.list(),
+  "POST store/inspect": (q, b) => shop.inspect(b),
+  "POST store/plan": (q, b) => shop.plan(b),
+  "POST store/install": (q, b) => shop.install(b),
+  "POST store/remove": (q, b) => shop.remove(b),
   // Agents
   "GET agent/state": () => ({
     workspace: root,
-    apps: loadApps().map(a => ({ id: a.id, name: a.name, about: a.about, ready: a.ready })),
+    apps: loadApps(priv).map(a => ({ id: a.id, name: a.name, about: a.about, ready: a.ready })),
     windows: windows.map(w => ({ id: w.id, app: w.app, path: w.path, openedBy: w.by, terminal: w.term && terms.all.get(w.term)?.shared ? w.term : undefined })),
   }),
   "POST agent/open": async (q, b, who) => { if (b.path) await fsx.inside(b.path); const w = open(b.app, who, { path: b.path }); return { window: w.id, terminal: w.term } },
@@ -168,6 +184,7 @@ const vendor = {
   "/vendor/mono.woff2": nm("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2"),
 }
 const cookie = req => /(?:^|; )sanguine=([^;]+)/.exec(req.headers.cookie || "")?.[1]
+const logged = req => same(cookie(req), token) || same(cookie(req), session)
 const hostOk = req => hosts.has(req.headers.host)
 // Host stops DNS rebinding; Origin stops other sites from driving the desktop.
 const originOk = req => { const o = req.headers.origin; if (!o) return true; try { return new URL(o).host === req.headers.host } catch { return false } }
@@ -178,9 +195,9 @@ const server = http.createServer(async (req, res) => {
   try {
     if (!hostOk(req)) return reply(421, "Hôte non autorisé (voir SANGUINE_HOSTS)")
     const url = new URL(req.url, "http://x"), q = Object.fromEntries(url.searchParams)
-    if (url.pathname === "/" && same(q.token, token)) return reply(302, "", { Location: "/", "Set-Cookie": `sanguine=${token}; HttpOnly; SameSite=Strict; Path=/` })
+    if (url.pathname === "/" && (same(q.token, token) || same(q.token, session))) return reply(302, "", { Location: "/", "Set-Cookie": `sanguine=${q.token}; HttpOnly; SameSite=Strict; Path=/` })
     const bearer = same((req.headers.authorization || "").replace(/^Bearer /, ""), token)
-    if (!bearer && !same(cookie(req), token)) return reply(401, "Ouvre le lien affiché dans le terminal où tourne Sanguine.", { "Content-Type": "text/plain; charset=utf-8" })
+    if (!bearer && !logged(req)) return reply(401, "Ouvre le lien affiché dans le terminal où tourne Sanguine.", { "Content-Type": "text/plain; charset=utf-8" })
     if (url.pathname.startsWith("/api/")) {
       if (!originOk(req)) return json(403, { error: "Origine refusée" })
       if (url.pathname === "/api/raw") {
@@ -192,6 +209,7 @@ const server = http.createServer(async (req, res) => {
       const name = `${req.method} ${url.pathname.slice(5)}`, fn = Object.hasOwn(api, name) && api[name]
       if (!fn) return json(404, { error: "Route inconnue" })
       if (name.includes(" agent/") && !bearer) return json(403, { error: "Réservé aux agents" })
+      if (/ store\/(install|remove)$/.test(name) && (bearer || !same(cookie(req), session))) return json(403, { error: "Seul l'utilisateur peut installer ou retirer une app, depuis le lien affiché au démarrage de Sanguine" })
       const parts = []; let size = 0
       for await (const c of req) { size += c.length; if (size > 4e6) throw new Oops("Trop gros", 413); parts.push(c) }
       let body = {}
@@ -212,7 +230,7 @@ const server = http.createServer(async (req, res) => {
 // ---- live link with the browser --------------------------------------------
 const wss = new WebSocketServer({ noServer: true, maxPayload: 1e6 })
 server.on("upgrade", (req, sock, head) => {
-  if (req.url !== "/ws" || !hostOk(req) || !req.headers.origin || !originOk(req) || !same(cookie(req), token)) return sock.end("HTTP/1.1 403 Forbidden\r\n\r\n")
+  if (req.url !== "/ws" || !hostOk(req) || !req.headers.origin || !originOk(req) || !logged(req)) return sock.end("HTTP/1.1 403 Forbidden\r\n\r\n")
   wss.handleUpgrade(req, sock, head, ws => {
     ws.terms = new Set(); clients.add(ws); send(ws, "state", state())
     ws.on("close", () => clients.delete(ws)); ws.on("error", () => {})
@@ -249,6 +267,6 @@ server.listen(port, "127.0.0.1", () => {
   fs.rmSync(info, { force: true })
   fs.writeFileSync(info, JSON.stringify({ url: `http://127.0.0.1:${port}`, token }), { mode: 0o600 })
   for (const a of ["terminal", "files", "journal"]) open(a, "toi")
-  console.log(`\n  Sanguine · ${root}\n  http://localhost:${port}/?token=${token}\n`)
+  console.log(`\n  Sanguine · ${root}\n  http://localhost:${port}/?token=${session}\n`)
 })
 for (const s of ["SIGINT", "SIGTERM"]) process.on(s, () => { fs.rmSync(info, { force: true }); book.stop(); for (const id of [...terms.all.keys()]) terms.kill(id); process.exit(0) })

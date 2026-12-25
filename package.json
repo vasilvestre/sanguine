@@ -4,7 +4,7 @@
   "description": "Un bureau dans le navigateur, partagé entre toi, Claude et OpenCode",
   "scripts": {
     "start": "node --no-warnings server/main.mjs",
-    "test": "node --no-warnings --test test/run.mjs"
+    "test": "node --no-warnings --test test/*.mjs"
   },
   "license": "MIT",
   "dependencies": {

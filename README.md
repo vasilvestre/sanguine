@@ -90,6 +90,18 @@ Sanguine runs the command if it is installed. Otherwise it goes through `thorn r
 
 `recipes/bdu.js` is a template for a Blood app. Keep the compiler and the sources on the same version: Blood breaks compatibility from one release to the next.
 
+## Store
+
+The Store lists Blood packages from [Blood Bank](https://bloodbank.console.so) and [Blood Watch](https://blood-watch.kit-langton.workers.dev), and reads any GitHub repository from its URL. If one source is down, the other still shows.
+
+Nothing runs before you confirm. The confirmation screen shows the access the package asks for, the exact commit and the exact commands. Once you accept, they run in a terminal window: `git` fetches that commit into `.sanguine/store/`, then `blood build` compiles it. The app then appears in the menu. "Retirer" (remove) deletes it. You need `git` and [Blood](https://github.com/anomalyco/blood).
+
+- The access shown is what the package declares, not a guarantee. An installed app runs with your account's rights.
+- "Reste inconnu" (rest unknown) means the package sets no limit on itself, so it may use more than what is listed.
+- Libraries have nothing to launch, so they cannot be installed as apps.
+- If a package needs another Blood version, the Store tells you which one and does not download it for you.
+- Agents cannot install or remove apps through the Store. An agent with a shell can still run the same commands itself.
+
 ## Security
 
 - The server only listens on `127.0.0.1`. To reach it from elsewhere, use an SSH tunnel or a VPN. Behind an HTTPS proxy, declare the host: `SANGUINE_HOSTS=desk.example.com`.

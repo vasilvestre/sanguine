@@ -125,7 +125,10 @@ function render() {
   $("#place").textContent = state.root
   if (document.documentElement.dataset.theme !== state.theme) { document.documentElement.dataset.theme = state.theme; for (const t of terms.values()) t.theme(); wall() }
   if (!state.windows.some(w => w.id === zoomed)) zoomed = null
-  const f = front(), list = mine(), rects = tiled() ? tiles(list) : new Map()
+  const f = front(), list = mine()
+  // A zoomed window must not hide the one that just came to the front.
+  if (zoomed && f && f.id !== zoomed) zoomed = null
+  const rects = tiled() ? tiles(list) : new Map()
   $("#desk").classList.toggle("tiled", tiled())
   for (const [id, v] of views) if (!state.windows.some(w => w.id === id)) { v.stop.forEach(s => s()); v.root.remove(); views.delete(id) }
   for (const w of state.windows) {
