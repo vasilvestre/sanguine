@@ -12,11 +12,11 @@ import { which } from "../server/apps.mjs"
 import { Client } from "@modelcontextprotocol/sdk/client/index.js"
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 
-const here = path.resolve(import.meta.dirname, ".."), dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "sanguine-"))), port = 7399, url = `http://127.0.0.1:${port}`
+const here = path.resolve(import.meta.dirname, ".."), dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "sanguine-"))), port = 20000 + process.pid % 20000, url = `http://127.0.0.1:${port}`
 let srv, info, ws, state, claude, opencode
 const msgs = []
 const api = (method, route, body, headers = {}) => fetch(`${url}/api/${route}`, { method, body: body && JSON.stringify(body), headers: { Cookie: `sanguine=${info.token}`, ...headers } }).then(async r => ({ status: r.status, body: await r.json().catch(() => null) }))
-const until = async f => { for (let i = 0; i < 100; i++) { const v = await f(); if (v) return v; await new Promise(r => setTimeout(r, 50)) } throw new Error("délai dépassé : " + f) }
+const until = async f => { for (let i = 0; i < 300; i++) { const v = await f(); if (v) return v; await new Promise(r => setTimeout(r, 50)) } throw new Error("délai dépassé : " + f) }
 const mcp = async agent => { const c = new Client({ name: "t", version: "1" }); await c.connect(new StdioClientTransport({ command: process.execPath, args: [path.join(here, "server/mcp.mjs")], env: { ...process.env, SANGUINE_WORKSPACE: dir, SANGUINE_AGENT: agent } })); return async (name, args = {}) => { const r = await c.callTool({ name, arguments: args }); return Object.assign(r, { text: r.content[0].text, close: () => c.close() }) } }
 const live = () => new Promise((ok, no) => { const s = new WebSocket(`ws://127.0.0.1:${port}/ws`, { origin: url, headers: { Cookie: `sanguine=${info.token}` } }); s.on("message", d => { const m = JSON.parse(d); msgs.push(m); if (m.type === "state") state = m }); s.on("open", () => ok(s)); s.on("error", no) })
 
