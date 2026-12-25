@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Sanguine</title>
+<link rel="stylesheet" href="/vendor/xterm.css">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/icon.svg">
+<link rel="manifest" href="/app.webmanifest" crossorigin="use-credentials">
+</head>
+<body>
+<main id="desk"><canvas id="wall" aria-hidden="true"></canvas><p id="empty" hidden>Rien d'ouvert ici. <kbd>Alt K</kbd> pour le menu, <kbd>Alt H</kbd> pour les raccourcis.</p></main>
+<nav id="bar" aria-label="Barre des tâches">
+  <button id="start" aria-expanded="false" aria-controls="menu">Ouvrir</button>
+  <div id="spaces"></div>
+  <div id="tasks"></div>
+  <span id="place"></span>
+  <span id="clock"></span>
+</nav>
+<section id="menu" hidden aria-label="Menu">
+  <input id="query" role="combobox" aria-expanded="true" aria-controls="found" autocomplete="off" spellcheck="false" placeholder="App, note, fichier ou commande" aria-label="Chercher">
+  <div id="found" role="listbox"></div>
+</section>
+<div id="toast" role="status"></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

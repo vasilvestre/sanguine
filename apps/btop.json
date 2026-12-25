@@ -1,0 +1,1 @@
+{ "name": "btop", "kind": "tui", "order": 31, "command": ["btop"], "thorn": "btop", "about": "Processus et mémoire" }

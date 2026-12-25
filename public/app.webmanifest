@@ -1,0 +1,1 @@
+{ "name": "Sanguine", "short_name": "Sanguine", "start_url": "/", "display": "standalone", "background_color": "#dcd8dd", "theme_color": "#2b1a20", "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }] }

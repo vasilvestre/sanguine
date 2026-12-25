@@ -1,0 +1,1 @@
+{ "name": "Claude Code", "kind": "tui", "order": 11, "command": ["claude"], "about": "L’agent d’Anthropic" }
