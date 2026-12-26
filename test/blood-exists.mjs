@@ -17,6 +17,10 @@ test("finds the official tools first, and only by words that matter", async t =>
   assert.ok(out.includes("tree/HEAD/apps/bgrep") && out.includes("tree/HEAD/apps/bfd")); assert.ok(out.indexOf("bgrep") < out.indexOf("me/seek")); assert.ok(!out.includes("bfzf"), "`files` is not `filter`")
   assert.match(await run("zzz", { fetch: web([repo()]), dir: temp(t), now }), /No match among 5 projects/)
 })
+test("many synonyms do not hide the official match", async t => {
+  const out = await run("search grep find scan lookup query match", { fetch: web([repo({ description: "Search, grep, find, scan, lookup, query and match" })]), dir: temp(t), now })
+  assert.ok(out.includes("apps/bgrep") && out.includes("me/seek"))
+})
 test("says what is wrong with a project", async t => {
   const o = { fetch: web([repo({ license: "NOASSERTION", bloodShare: 0.04 }), repo({ repo: "me/other", bloodShare: 0 })]), dir: temp(t), now }, out = await run("search yaml", o)
   assert.match(out, /Caution: NO LICENCE listed: no right to reuse it unless the repository gives one; created 3 days ago; only 4% Blood/); assert.ok(!out.includes("0% Blood"), "0 means not measured")
