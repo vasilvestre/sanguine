@@ -110,13 +110,13 @@ Nothing runs before you confirm. The confirmation screen shows the access the pa
 
 ## Look before you build
 
-[`skills/blood-exists`](skills/blood-exists) is a skill for coding agents. Before they write a new Blood tool or add a dependency, they search what already exists, show you what fits with its cautions (no licence, created two days ago, fails its check), and ask. You can run the search yourself:
+[`skills/already-exists`](skills/already-exists) is a skill for coding agents. Before they write a new tool or add a dependency, they search what already exists, in Blood and on the web, show you what fits with its cautions (no licence, created two days ago, fails its check), and ask. You can run the Blood search yourself:
 
 ```sh
-node skills/blood-exists/search.mjs search grep files
+node skills/already-exists/search.mjs search grep files
 ```
 
-- It downloads whole catalogues (the README of Blood's own apps, [awesome-blood](https://github.com/TechDev009/awesome-blood), [Blood Bank](https://bloodbank.console.so)) and keeps them 12 hours in `~/.cache/blood-exists`. The words you search never leave your machine.
+- It downloads whole catalogues (the README of Blood's own apps, [awesome-blood](https://github.com/TechDev009/awesome-blood), [Blood Bank](https://bloodbank.console.so)) and keeps them 12 hours in `~/.cache/already-exists`. The words you give this command never leave your machine. The agent's web searches do.
 - It matches words, not meaning, so give it synonyms.
 - It is one folder with no dependency. Copy it where your agent reads its skills, such as `~/.claude/skills`.
 

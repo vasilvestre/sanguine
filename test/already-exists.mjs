@@ -1,12 +1,12 @@
-// The blood-exists search, without network: hostile catalogues, honest cautions, old copies when a source is down.
+// The already-exists search, without network: hostile catalogues, honest cautions, old copies when a source is down.
 import { test } from "node:test"
 import assert from "node:assert/strict"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
-import { run } from "../skills/blood-exists/search.mjs"
+import { run } from "../skills/already-exists/search.mjs"
 
-const now = Date.parse("2026-12-26T12:00:00Z"), temp = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), "blood-exists-")); t.after(() => fs.rmSync(d, { recursive: true, force: true })); return d }
+const now = Date.parse("2026-12-26T12:00:00Z"), temp = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), "already-exists-")); t.after(() => fs.rmSync(d, { recursive: true, force: true })); return d }
 const apps = "| App | What it is |\n|---|---|\n| [`bgrep`](bgrep/) | Recursive line searcher with `ripgrep` output |\n| [`bfd`](bfd/) | File finder with fd-compatible CLI |\n| [`bfzf`](bfzf/) | Fuzzy filter |\n"
 const repo = more => ({ name: "seek", repo: "me/seek", description: "Search files", stars: 3, license: "MIT", createdAt: "2026-12-23T12:00:00Z", pushedAt: "2026-12-25T00:00:00Z", bloodShare: 0.9, tags: [], ...more })
 const web = (repos, packages = [{ repo: "me/lib", name: "yaml", description: "Reads YAML", license: "Not stated", status: "fails", source: "https://github.com/me/lib/tree/abc/pkg/yaml" }]) => async url =>
