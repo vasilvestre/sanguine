@@ -1,6 +1,6 @@
 ---
 name: already-exists
-description: Checks whether someone already built it, in Blood or any other language. Use BEFORE writing a new tool, app, library, plugin, index or service, starting a project, or adding a dependency, even if the user only says "write me…", "I need…" or "I'd like to have…". Skip it for fixing, renaming, testing, explaining or extending code that already exists, and for one-off scripts. It lists projects: it is not language documentation.
+description: Checks whether a project already does the job. Use BEFORE writing a new Blood tool, app, library or package, starting a new Blood project, or adding a dependency to one, even if the user only says "write me…" or "I need…". Use it the same way before building any other new tool, command, service or index, in any language. Skip it for fixing, renaming, testing, explaining or extending code that already exists, and for throwaway scripts. It lists projects: it is not language documentation.
 ---
 
 Look in both places before you write any code. It takes a minute.
