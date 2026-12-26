@@ -108,6 +108,18 @@ Nothing runs before you confirm. The confirmation screen shows the access the pa
 - If a package needs another Blood version, the Store tells you which one and does not download it for you.
 - Agents cannot install or remove apps through the Store. An agent with a shell can still run the same commands itself.
 
+## Look before you build
+
+[`skills/blood-exists`](skills/blood-exists) is a skill for coding agents. Before they write a new Blood tool or add a dependency, they search what already exists, show you what fits with its cautions (no licence, created two days ago, fails its check), and ask. You can run the search yourself:
+
+```sh
+node skills/blood-exists/search.mjs search grep files
+```
+
+- It downloads whole catalogues (the README of Blood's own apps, [awesome-blood](https://github.com/TechDev009/awesome-blood), [Blood Bank](https://bloodbank.console.so)) and keeps them 12 hours in `~/.cache/blood-exists`. The words you search never leave your machine.
+- It matches words, not meaning, so give it synonyms.
+- It is one folder with no dependency. Copy it where your agent reads its skills, such as `~/.claude/skills`.
+
 ## Browser demo
 
 The demo is a static folder with no server. Each visitor gets a temporary file system that lives in their tab, and a Reset button. The programs are real: 13 apps from the [Blood](https://github.com/anomalyco/blood) repository, compiled to WebAssembly, plus the web build of [Work OS](https://github.com/vasilvestre/bloodwork).
