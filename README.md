@@ -84,6 +84,17 @@ The bridge looks for Sanguine in the agent's current folder. If it is elsewhere,
 
 Your terminals stay private until you press "Private" to share them.
 
+`desk_open` takes a path inside the workspace, in full or not, and refuses a file it cannot show.
+
+### A desk for an agent
+
+When an agent has a desktop of its own, two settings keep it readable:
+
+- `SANGUINE_OPEN=journal` chooses what opens at the start. The default is `terminal,files,journal`.
+- `SANGUINE_SPREAD=1` moves what agents open out of the workspace you are in: files go to workspace 2, one at a time, and terminals to workspace 3.
+
+A script can also call the server, as `server/mcp.mjs` does. `POST /api/agent/open` accepts a `space` from 1 to 5. `POST /api/agent/tidy` puts away what the calling agent opened: its terminals close and its files go to the agents' workspace, where the next call closes them.
+
 ## Add an app
 
 A terminal app is a JSON file in `apps/`:
