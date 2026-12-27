@@ -90,6 +90,29 @@ function close(id) {
   emit("state")
 }
 
+// Refuses what the window could only show empty. An agent often gives the full path of a file of the workspace.
+async function shown(app, p) {
+  if (!p) { if (app === "editor") throw new Oops("Which file? Give its path"); return }
+  if (p.startsWith(root + path.sep)) p = path.relative(root, p)
+  if (app === "editor" && !images[path.extname(p).toLowerCase()]) await fsx.read(p)
+  else await fs.promises.stat(await fsx.inside(p))
+  return p
+}
+// With SANGUINE_SPREAD, what agents show leaves the workspace you are in: files in the second, one at a time, terminals in the third.
+function seat(w, asked) {
+  if (asked) w.ws = space(asked)
+  else if (process.env.SANGUINE_SPREAD) {
+    w.ws = w.term ? 3 : 2
+    if (!w.term) for (const o of windows) if (o !== w && o.by === w.by && o.ws === 2) o.min = true
+  }
+  emit("state")
+}
+// For an agent that starts something new: its terminals close, its other windows go to the agents' workspace, then close the next time.
+function tidy(who) {
+  for (const w of windows.filter(w => w.by === who)) if (w.term || w.ws === AGENTS) close(w.id); else w.ws = AGENTS
+  emit("state")
+}
+
 // ---- journal -------------------------------------------------------------
 const journalFile = path.join(priv, "journal.jsonl")
 const journal = fs.existsSync(journalFile) ? fs.readFileSync(journalFile, "utf8").split("\n").filter(Boolean).flatMap(l => { try { return [JSON.parse(l)] } catch { return [] } }) : []
@@ -164,7 +187,8 @@ const api = {
     apps: loadApps(priv).map(a => ({ id: a.id, name: a.name, about: a.about, ready: a.ready })),
     windows: windows.map(w => ({ id: w.id, app: w.app, path: w.path, openedBy: w.by, terminal: w.term && terms.all.get(w.term)?.shared ? w.term : undefined })),
   }),
-  "POST agent/open": async (q, b, who) => { if (b.path) await fsx.inside(b.path); const w = open(b.app, who, { path: b.path }); return { window: w.id, terminal: w.term } },
+  "POST agent/open": async (q, b, who) => { const w = open(b.app, who, { path: await shown(b.app, b.path) }); seat(w, b.space); return { window: w.id, terminal: w.term } },
+  "POST agent/tidy": (q, b, who) => { tidy(who); return {} },
   "POST agent/say": (q, b, who) => say(who, b.text),
   "POST agent/inbox": (q, b, who) => inbox(who, Number(b.wait) || 0),
   "POST agent/run": async (q, b, who) => {
@@ -266,7 +290,7 @@ server.on("error", e => { console.error(e.code === "EADDRINUSE" ? `Port ${port} 
 server.listen(port, "127.0.0.1", () => {
   fs.rmSync(info, { force: true })
   fs.writeFileSync(info, JSON.stringify({ url: `http://127.0.0.1:${port}`, token }), { mode: 0o600 })
-  for (const a of ["terminal", "files", "journal"]) open(a, "toi")
+  for (const a of (process.env.SANGUINE_OPEN || "terminal,files,journal").split(",")) open(a, "toi")
   console.log(`\n  Sanguine · ${root}\n  http://localhost:${port}/?token=${session}\n`)
 })
 for (const s of ["SIGINT", "SIGTERM"]) process.on(s, () => { fs.rmSync(info, { force: true }); book.stop(); for (const id of [...terms.all.keys()]) terms.kill(id); process.exit(0) })
