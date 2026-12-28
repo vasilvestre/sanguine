@@ -72,6 +72,8 @@ OpenCode, in `opencode.jsonc`:
 }
 ```
 
+With the Blood server, `sanguine-core --mcp` replaces `node /path/to/sanguine/server/mcp.mjs` in both. Only the Store and a few SQL queries then stay on Node: the Store downloads programs, and Blood's TLS has had no audit yet.
+
 The bridge looks for Sanguine in the agent's current folder. If it is elsewhere, set `SANGUINE_WORKSPACE`.
 
 | Tool | Effect |
